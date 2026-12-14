@@ -1,0 +1,5 @@
+kasut-running-2027/assets/footage.mp4
+*.mov
+*.mp4
+node_modules/
+.hyperframes/

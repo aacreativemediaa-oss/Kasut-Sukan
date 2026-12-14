@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+
+      :root {
+        --kuning: #ffe600;
+        --hijau: #39ff14;
+        --pink: #ff3d8b;
+        --ink: #0b0b0b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      #footage { width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* ---------- HOOK ---------- */
+      .hook { position: absolute; left: 99px; top: 250px; }
+      .hook-line {
+        display: block;
+        font-family: "Anton", sans-serif;
+        font-size: 80px;
+        line-height: 1.04;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 10px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 6px 0 var(--ink);
+        transform-origin: 0% 50%;
+        white-space: nowrap;
+      }
+      .k-kuning { color: var(--kuning); }
+      .k-pink { color: var(--pink); }
+
+      /* ---------- PANEL INFOGRAFIK ---------- */
+      .panel {
+        position: absolute;
+        left: 99px;
+        width: 882px;
+        padding: 18px 20px 20px;
+        background: rgba(11, 11, 11, 0.5);
+        border: 5px solid #fff;
+        border-radius: 30px;
+        box-shadow: 0 8px 0 rgba(11, 11, 11, 0.55);
+        transform-origin: 50% 50%;
+      }
+      .chip {
+        display: inline-block;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        line-height: 1;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: var(--kuning);
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        padding: 7px 14px 6px;
+        margin-bottom: 14px;
+      }
+      .panel img {
+        display: block;
+        width: 832px;
+        border-radius: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="75" data-width="1080" data-height="1920">
+      <!-- Footage asal: potongan, warna dan audio tak diubah -->
+      <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="75" data-has-audio="true" data-track-index="0" playsinline></video>
+
+      <!-- 0.0–5.4  HOOK (jalur atas, muka di y≈760–990) -->
+      <div id="g-hook" class="clip" data-start="0" data-duration="5.4" data-track-index="1">
+        <div class="hook">
+          <span class="hook-line" id="hook-1">Kasut <span class="k-kuning">Running</span></span>
+          <span class="hook-line" id="hook-2"><span class="k-pink">2027</span></span>
+        </div>
+      </div>
+
+      <!-- 6.86–11.8  "Padu gila… melantun tinggi" : IMG_3570 (statistik lantunan), jalur atas -->
+      <div id="g-p1" class="clip" data-start="6.86" data-duration="4.94" data-track-index="2">
+        <div class="panel" id="p1" style="top: 250px">
+          <div class="chip">Energy return</div>
+          <img src="assets/info/IMG_3570_stats.jpg" alt="Kadar lantunan 70%, kadar impak puncak -21%" />
+        </div>
+      </div>
+
+      <!-- 17.70–20.95  "sesuai… jogging harian ataupun running event" : IMG_3569 -->
+      <div id="g-p2" class="clip" data-start="17.7" data-duration="3.25" data-track-index="2">
+        <div class="panel" id="p2" style="top: 668px">
+          <div class="chip">Sesuai untuk</div>
+          <img src="assets/info/IMG_3569.jpg" alt="Joging, latihan larian, ujian kecergasan" />
+        </div>
+      </div>
+
+      <!-- 23.14–26.70  "material TPU plate… fleksibel" : IMG_3567 -->
+      <div id="g-p3" class="clip" data-start="23.14" data-duration="3.56" data-track-index="2">
+        <div class="panel" id="p3" style="top: 526px">
+          <div class="chip">TPU plate</div>
+          <img src="assets/info/IMG_3567.jpg" alt="Rangka TPU sayap berkeliling" />
+        </div>
+      </div>
+
+      <!-- 32.76–39.30  "midsole… cushion… teknologi ACE" : IMG_3566 -->
+      <div id="g-p4" class="clip" data-start="32.76" data-duration="6.54" data-track-index="2">
+        <div class="panel" id="p4" style="top: 482px">
+          <div class="chip">Midsole ACE</div>
+          <img src="assets/info/IMG_3566.jpg" alt="Struktur kasut: mesh, papan panduan, rangka TPU, midsole ACE, tapak luar" />
+        </div>
+      </div>
+
+      <!-- 44.36–47.65  "material kain… breathable" : IMG_3568 -->
+      <div id="g-p5" class="clip" data-start="44.36" data-duration="3.29" data-track-index="2">
+        <div class="panel" id="p5" style="top: 540px">
+          <div class="chip">Material kain</div>
+          <img src="assets/info/IMG_3568.jpg" alt="Tahan robek, mudah dibersihkan, tahan kotor" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // HOOK — Slam: skala 1.35 → 1, 0.3 s
+      tl.fromTo("#hook-1", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#hook-2", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.12);
+      tl.to(["#hook-1", "#hook-2"], { opacity: 0, duration: 0.25, ease: "power1.in" }, 5.15);
+
+      // PANEL — Pop-in 0.85 → 1, 0.36 s ; fade out serentak sebelum babak seterusnya
+      const panels = [
+        ["#p1", 6.86, 11.8],
+        ["#p2", 17.7, 20.95],
+        ["#p3", 23.14, 26.7],
+        ["#p4", 32.76, 39.3],
+        ["#p5", 44.36, 47.65],
+      ];
+      for (const [sel, inAt, outAt] of panels) {
+        tl.fromTo(sel, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.6)" }, inAt);
+        tl.to(sel, { opacity: 0, duration: 0.22, ease: "power1.in" }, outAt - 0.22);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
