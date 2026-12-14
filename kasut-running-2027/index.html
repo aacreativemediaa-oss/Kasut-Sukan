@@ -11,7 +11,7 @@
 
       :root {
         /* Tema warna Xtep: merah, hitam, putih */
-        --merah: #e60012;
+        --merah: #f23b46;
         --ink: #0b0b0b;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -358,7 +358,7 @@
       const lightUp = (sel, at) => {
         tl.to(sel, { opacity: 1, duration: 0.2, ease: "power1.out" }, at);
         pulse(sel, at);
-        tl.to(sel, { borderColor: "#e60012", duration: 0.15 }, at);
+        tl.to(sel, { borderColor: "#f23b46", duration: 0.15 }, at);
       };
       lightUp("#p2-a", 18.68); // "jogging"
       lightUp("#p2-b", 19.4); // "ataupun"
