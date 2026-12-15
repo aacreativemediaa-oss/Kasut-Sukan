@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+
+      :root {
+        /* Tema warna Xtep: merah, hitam, putih */
+        --merah: #f23b46;
+        --ink: #0b0b0b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      /* infografik dikecilkan 20%, berpusat, jalur atas */
+      .g-panel { transform-origin: 540px 0; transform: scale(0.8); }
+      #footage { width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* ---------- HOOK ---------- */
+      .hook { position: absolute; left: 99px; top: 250px; }
+      .hook-line {
+        display: block;
+        font-family: "Anton", sans-serif;
+        font-size: 80px;
+        line-height: 1.04;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 10px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 6px 0 var(--ink);
+        transform-origin: 0% 50%;
+        white-space: nowrap;
+      }
+      .k-merah { color: var(--merah); }
+      /* hook: kata kunci tulisan kuning, outline hitam */
+      .hook-line .k-merah { color: #ffe600; -webkit-text-stroke: 10px var(--ink); }
+
+      /* ---------- PANEL INFOGRAFIK ---------- */
+      .panel {
+        position: absolute;
+        left: 99px;
+        width: 882px;
+        padding: 20px 24px 26px;
+        background: rgba(11, 11, 11, 0.5);
+        border: 5px solid #fff;
+        border-radius: 30px;
+        transform-origin: 50% 50%;
+      }
+      .chip {
+        display: inline-block;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        line-height: 1;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--merah);
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        padding: 7px 14px 6px;
+      }
+      .title {
+        margin-top: 14px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        font-size: 26px;
+        line-height: 1.2;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 3px 0 var(--ink);
+      }
+      .g { color: #fff; background: var(--merah); padding: 1px 8px 0; border-radius: 6px; text-shadow: none; box-shadow: 0 3px 0 var(--ink); }
+      .body { margin-top: 18px; }
+
+      /* tile nombor besar */
+      .tile {
+        background: var(--merah);
+        border: 4px solid var(--ink);
+        border-radius: 18px;
+        box-shadow: 6px 6px 0 var(--ink);
+        text-align: center;
+        padding: 10px 8px 12px;
+      }
+      .num {
+        display: block;
+        font-family: "Anton", sans-serif;
+        font-size: 64px;
+        line-height: 1.05;
+        color: #fff;
+        -webkit-text-stroke: 7px var(--ink);
+        paint-order: stroke fill;
+        white-space: nowrap;
+      }
+      .num small { font-size: 40px; }
+      .lbl {
+        display: block;
+        margin-top: 4px;
+        font-family: "Anton", sans-serif;
+        font-size: 30px;
+        line-height: 1.08;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 5px var(--ink);
+        paint-order: stroke fill;
+      }
+
+      /* pills dalam panel */
+      .pills { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        font-size: 26px;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: #fff;
+        border: 4px solid var(--ink);
+        border-radius: 999px;
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: 10px 22px 10px 10px;
+        white-space: nowrap;
+      }
+      .pill .tick { color: var(--merah); }
+      .pill.merah { background: var(--merah); color: #fff; }
+      .pill.merah .tick { color: var(--ink); }
+      .pill.hitam { background: var(--ink); color: #fff; border-color: #fff; box-shadow: 6px 6px 0 var(--merah); }
+      .tick { width: 34px; height: 34px; flex: none; }
+      .pills.stack { gap: 0; }
+      .rv { height: 82px; padding-top: 12px; overflow: hidden; }
+
+      /* P1 meter */
+      .row { display: flex; align-items: center; gap: 26px; }
+      .meter-wrap { flex: 1; }
+      .meter-lbl {
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 26px;
+        text-transform: uppercase; color: #fff; text-shadow: 0 3px 0 var(--ink);
+      }
+      .meter {
+        position: relative; margin-top: 14px; height: 38px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 4px solid var(--ink); border-radius: 999px; overflow: hidden;
+        box-shadow: 0 0 0 3px #fff;
+      }
+      .meter-fill {
+        position: absolute; left: 0; top: 0; bottom: 0; width: 70%;
+        background: var(--merah); border-right: 4px solid var(--ink);
+        transform-origin: 0% 50%;
+      }
+      .meter-ticks {
+        display: flex; justify-content: space-between; margin-top: 8px;
+        font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 15px;
+        letter-spacing: 2px; color: #fff;
+      }
+
+      /* P2 jenis larian */
+      .modes { display: flex; gap: 18px; }
+      .mode {
+        flex: 1; text-align: center;
+        background: rgba(11, 11, 11, 0.55);
+        border: 4px solid #fff; border-radius: 20px;
+        padding: 14px 6px 14px;
+      }
+      .mode svg { width: 130px; height: 150px; display: block; margin: 0 auto; }
+      .mode .lbl { margin-top: 8px; }
+
+      /* P4 / P5b */
+      .split { display: flex; gap: 24px; align-items: stretch; }
+      .split .tile { width: 210px; flex: none; display: flex; flex-direction: column; justify-content: center; }
+      .tiles3 { display: flex; gap: 18px; }
+      .tiles3 .tile { flex: 1; }
+
+      /* ---------- SUB HOOK (blok) ---------- */
+      .sub {
+        display: inline-block;
+        margin-top: 18px;
+        font-family: "Anton", sans-serif;
+        font-size: 38px;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--merah);
+        border: 5px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: 12px 22px 10px;
+        transform-origin: 0% 50%;
+      }
+
+      /* ---------- PACE ---------- */
+      .pace { display: flex; align-items: center; gap: 18px; }
+      .pace .tile { flex: 1; }
+      .tile.lama { background: rgba(255, 255, 255, 0.16); border-color: #fff; box-shadow: none; }
+      .arrow { width: 120px; height: 70px; flex: none; }
+      .num .dn { display: inline-block; width: 44px; height: 54px; vertical-align: -4px; margin-left: 4px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="ic-tick" viewBox="0 0 34 34">
+          <circle cx="17" cy="17" r="16" fill="currentColor" />
+          <path d="M9 17.5l5.2 5.2L25.5 11.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="ic-jog" viewBox="0 0 120 140">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#0b0b0b" stroke-width="17" d="M60 38L56 80M58 48L46 63L52 75M58 48L72 59L80 51M56 80L48 104L40 128M56 80L70 102L66 128" />
+            <path stroke="#fff" stroke-width="10" d="M60 38L56 80M58 48L46 63L52 75M58 48L72 59L80 51M56 80L48 104L40 128M56 80L70 102L66 128" />
+          </g>
+          <circle cx="61" cy="22" r="12" fill="#fff" stroke="#0b0b0b" stroke-width="4" />
+        </symbol>
+        <symbol id="ic-sprint" viewBox="0 0 120 140">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#0b0b0b" stroke-width="17" d="M72 40L52 76M68 48L47 47L36 61M68 48L89 63L101 53M52 76L30 88L14 104M52 76L80 96L85 126" />
+            <path stroke="#fff" stroke-width="10" d="M72 40L52 76M68 48L47 47L36 61M68 48L89 63L101 53M52 76L30 88L14 104M52 76L80 96L85 126" />
+          </g>
+          <circle cx="80" cy="25" r="12" fill="#fff" stroke="#0b0b0b" stroke-width="4" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="75.98" data-width="1080" data-height="1920">
+      <!-- Footage asal: potongan, warna dan audio tak diubah -->
+      <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="75.98" data-has-audio="true" data-track-index="0" playsinline></video>
+
+      <!-- 0.0–5.9  HOOK + SUB HOOK (jalur atas; muka di y≈760–950) -->
+      <div id="g-hook" class="clip" data-start="0" data-duration="5.9" data-track-index="1">
+        <div class="hook">
+          <span class="hook-line" id="hook-1">Xtep <span class="k-merah">2000KM 6.0</span></span>
+          <span class="sub" id="hook-sub">Version 2027</span>
+        </div>
+      </div>
+
+      <!-- P1 6.26–9.85  "Padu gila… energy return sebanyak 70%" -->
+      <div id="g-p1" class="clip g-panel" data-start="6.26" data-duration="3.59" data-track-index="2">
+        <div class="panel" id="p1" style="top: 325px">
+          <span class="chip">Energy return</span>
+          <div class="body row">
+            <div class="tile" id="p1-tile" style="width: 230px"><span class="num">70<small>%</small></span></div>
+            <div class="meter-wrap">
+              <div class="meter-lbl">Kadar <span class="g">lantunan</span></div>
+              <div class="meter"><div class="meter-fill" id="p1-fill"></div></div>
+              <div class="meter-ticks"><span>0</span><span>50</span><span>100</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P2 9.95–12.75  "daily jogging dan event nanti" -->
+      <div id="g-p2" class="clip g-panel" data-start="9.95" data-duration="2.8" data-track-index="2">
+        <div class="panel" id="p2" style="top: 325px">
+          <span class="chip">Sesuai untuk</span>
+          <div class="body modes">
+            <div class="mode" id="p2-a"><svg><use href="#ic-jog" /></svg><span class="lbl">Jogging harian</span></div>
+            <div class="mode" id="p2-b"><svg><use href="#ic-sprint" /></svg><span class="lbl">Running event</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P3 18.12–22.2  "pace 8… pace 7 ke bawah" -->
+      <div id="g-p3" class="clip g-panel" data-start="18.12" data-duration="4.08" data-track-index="2">
+        <div class="panel" id="p3" style="top: 325px">
+          <span class="chip">Pace larian</span>
+          <div class="body pace">
+            <div class="tile lama" id="p3-a"><span class="num">Pace 8</span><span class="lbl">Sebelum</span></div>
+            <svg class="arrow" id="p3-arr" viewBox="0 0 120 70">
+              <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#0b0b0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="tile" id="p3-b">
+              <span class="num">Pace 7<svg class="dn" viewBox="0 0 44 54"><path d="M22 6V42M8 30L22 46L36 30" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 6V42M8 30L22 46L36 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <span class="lbl">Ke bawah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P4 32.02–42.8  "midsole… teknologi ACE… serap hentakan… plus size… 10km steady" -->
+      <div id="g-p4" class="clip g-panel" data-start="32.02" data-duration="10.78" data-track-index="2">
+        <div class="panel" id="p4" style="top: 325px">
+          <span class="chip">Midsole</span>
+          <div class="title">Teknologi <span class="g">XTEP ACE</span></div>
+          <div class="body split">
+            <div class="tile" id="p4-tile"><span class="num">−21<small>%</small></span><span class="lbl">Impak<br />puncak</span></div>
+            <div class="pills stack">
+              <span class="pill" id="p4-a"><svg class="tick"><use href="#ic-tick" /></svg>Serap hentakan</span>
+              <div class="rv" id="p4-rb"><span class="pill merah" id="p4-b"><svg class="tick"><use href="#ic-tick" /></svg>Selesa untuk plus size</span></div>
+              <div class="rv" id="p4-rc"><span class="pill hitam" id="p4-c"><svg class="tick"><use href="#ic-tick" /></svg>Steady lebih 10KM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P5 46.22–54.6  "tapak… TPU plate flexible… tak keras… sesuai beginners" -->
+      <div id="g-p5" class="clip g-panel" data-start="46.22" data-duration="8.38" data-track-index="2">
+        <div class="panel" id="p5" style="top: 325px">
+          <span class="chip">Teknologi tapak</span>
+          <div class="title">Disokong <span class="g">TPU plate</span></div>
+          <div class="body pills stack">
+            <span class="pill merah" id="p5-a"><svg class="tick"><use href="#ic-tick" /></svg>Plate fleksibel</span>
+            <div class="rv" id="p5-rb"><span class="pill" id="p5-b"><svg class="tick"><use href="#ic-tick" /></svg>Tak keras &amp; anti terbalik</span></div>
+            <div class="rv" id="p5-rc"><span class="pill hitam" id="p5-c"><svg class="tick"><use href="#ic-tick" /></svg>Sesuai untuk pemula</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P6 59.46–64.6  "daily jogging sehingga 10km… half marathon pun no problem" -->
+      <div id="g-p6" class="clip g-panel" data-start="59.46" data-duration="5.14" data-track-index="2">
+        <div class="panel" id="p6" style="top: 325px">
+          <span class="chip">Jarak larian</span>
+          <div class="body tiles3">
+            <div class="tile" id="p6-a"><span class="num">10KM</span><span class="lbl">Jogging harian</span></div>
+            <div class="tile" id="p6-b"><span class="num">21KM</span><span class="lbl">Half marathon</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P7 64.74–66.6  "material kain dia sangat breathable" — shot berlari: kepala di jalur atas, panel di y≈1100 -->
+      <div id="g-p7" class="clip g-panel" data-start="64.74" data-duration="1.86" data-track-index="2">
+        <div class="panel" id="p7" style="top: 1375px">
+          <span class="chip">Material kain</span>
+          <div class="title">Mesh <span class="g">breathable</span></div>
+          <div class="body pills">
+            <span class="pill merah" id="p7-a"><svg class="tick"><use href="#ic-tick" /></svg>Tahan robek &amp; tahan lasak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, at) =>
+        tl.fromTo(sel, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.6)" }, at);
+      const slideIn = (sel, at) =>
+        tl.fromTo(sel, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, at);
+      const pulse = (sel, at) =>
+        tl.fromTo(sel, { scale: 1 }, { scale: 1.08, duration: 0.16, yoyo: true, repeat: 1, ease: "power1.inOut" }, at);
+      const grow = (row, pill, at) => {
+        tl.fromTo(row, { height: 0, paddingTop: 0 }, { height: 82, paddingTop: 12, duration: 0.28, ease: "power2.out" }, at);
+        tl.fromTo(pill, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, at + 0.06);
+      };
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.22, ease: "power1.in" }, at - 0.22);
+      const lightUp = (sel, at) => {
+        tl.to(sel, { opacity: 1, duration: 0.2, ease: "power1.out" }, at);
+        pulse(sel, at);
+        tl.to(sel, { borderColor: "#f23b46", duration: 0.15 }, at);
+      };
+
+      // HOOK — Slam 1.35 → 1 ; SUB HOOK — Stamp, condong −2°
+      tl.fromTo("#hook-1", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#hook-sub", { scale: 1.6, rotation: -2, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.26, ease: "power4.out" }, 1.6); // "2027"
+      out(["#hook-1", "#hook-sub"], 5.9);
+
+      // P1 — energy return 70%
+      popIn("#p1", 6.26); // "Padu"
+      popIn("#p1-tile", 6.4);
+      tl.fromTo("#p1-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 8.16); // "sebanyak"
+      pulse("#p1-tile", 8.68); // "70%"
+      out("#p1", 9.85);
+
+      // P2 — sesuai untuk
+      popIn("#p2", 9.95);
+      tl.set(["#p2-a", "#p2-b"], { opacity: 0.35 }, 9.95);
+      lightUp("#p2-a", 11.04); // "daily jogging"
+      lightUp("#p2-b", 11.94); // "event"
+      out("#p2", 12.75);
+
+      // P3 — pace
+      popIn("#p3", 18.12); // "lari"
+      popIn("#p3-a", 18.3); // "pace 8"
+      tl.fromTo("#p3-arr", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 19.98);
+      popIn("#p3-b", 20.22); // "pace 7"
+      pulse("#p3-b", 21.04); // "ke bawah"
+      tl.set("#p3-b", { opacity: 0 }, 18.12);
+      tl.set("#p3-arr", { opacity: 0 }, 18.12);
+      out("#p3", 22.2);
+
+      // P4 — midsole ACE
+      popIn("#p4", 32.02); // "midsole"
+      popIn("#p4-tile", 32.2);
+      slideIn("#p4-a", 34.22); // "serap"
+      pulse("#p4-tile", 34.22);
+      grow("#p4-rb", "#p4-b", 36.72); // "plus size"
+      grow("#p4-rc", "#p4-c", 41.3); // "10km"
+      out("#p4", 42.8);
+
+      // P5 — TPU plate
+      popIn("#p5", 46.22); // "tapak"
+      slideIn("#p5-a", 47.98); // "flexible"
+      grow("#p5-rb", "#p5-b", 49.42); // "keras"
+      grow("#p5-rc", "#p5-c", 51.78); // "beginners"
+      out("#p5", 54.6);
+
+      // P6 — jarak larian
+      popIn("#p6", 59.46); // "daily"
+      popIn("#p6-a", 59.64); // "jogging … 10km"
+      pulse("#p6-a", 60.74);
+      tl.set("#p6", { y: 1050 }, 62.27); // potongan ke shot berlari: turun ke y≈1100 supaya muka tak tertutup
+      tl.set("#p6-b", { opacity: 0.35 }, 59.46); // malap dulu
+      tl.to("#p6-b", { opacity: 1, duration: 0.2 }, 62.8); // "half marathon"
+      pulse("#p6-b", 62.8);
+      out("#p6", 64.6);
+
+      // P7 — material kain
+      popIn("#p7", 64.74); // "Sebab material"
+      slideIn("#p7-a", 65.14);
+      out("#p7", 66.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
