@@ -18,12 +18,12 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
       .clip { position: absolute; inset: 0; }
-      /* infografik dikecilkan 20%, berpusat, jalur atas */
+      /* infografik dikecilkan 20%, berpusat; sedikit atas dari tengah (y≈840), atau tepat di atas kepala dalam shot melutut */
       .g-panel { transform-origin: 540px 0; transform: scale(0.8); }
       #footage { width: 1080px; height: 1920px; object-fit: cover; }
 
       /* ---------- HOOK ---------- */
-      .hook { position: absolute; left: 99px; top: 250px; }
+      .hook { position: absolute; left: 99px; top: 535px; }
       .hook-line {
         display: block;
         font-family: "Anton", sans-serif;
@@ -232,7 +232,7 @@
       <!-- Footage asal: potongan, warna dan audio tak diubah -->
       <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="75.98" data-has-audio="true" data-track-index="0" playsinline></video>
 
-      <!-- 0.0–5.9  HOOK + SUB HOOK (jalur atas; muka di y≈760–950) -->
+      <!-- 0.0–5.9  HOOK + SUB HOOK (tepat di atas kepala; kepala bermula y≈740) -->
       <div id="g-hook" class="clip" data-start="0" data-duration="5.9" data-track-index="1">
         <div class="hook">
           <span class="hook-line" id="hook-1">Xtep <span class="k-merah">2000KM 6.0</span></span>
@@ -242,7 +242,7 @@
 
       <!-- P1 6.26–9.85  "Padu gila… energy return sebanyak 70%" -->
       <div id="g-p1" class="clip g-panel" data-start="6.26" data-duration="3.59" data-track-index="2">
-        <div class="panel" id="p1" style="top: 325px">
+        <div class="panel" id="p1" style="top: 674px">
           <span class="chip">Energy return</span>
           <div class="body row">
             <div class="tile" id="p1-tile" style="width: 230px"><span class="num">70<small>%</small></span></div>
@@ -257,7 +257,7 @@
 
       <!-- P2 9.95–12.75  "daily jogging dan event nanti" -->
       <div id="g-p2" class="clip g-panel" data-start="9.95" data-duration="2.8" data-track-index="2">
-        <div class="panel" id="p2" style="top: 325px">
+        <div class="panel" id="p2" style="top: 571px">
           <span class="chip">Sesuai untuk</span>
           <div class="body modes">
             <div class="mode" id="p2-a"><svg><use href="#ic-jog" /></svg><span class="lbl">Jogging harian</span></div>
@@ -268,7 +268,7 @@
 
       <!-- P3 18.12–22.2  "pace 8… pace 7 ke bawah" -->
       <div id="g-p3" class="clip g-panel" data-start="18.12" data-duration="4.08" data-track-index="2">
-        <div class="panel" id="p3" style="top: 325px">
+        <div class="panel" id="p3" style="top: 661px">
           <span class="chip">Pace larian</span>
           <div class="body pace">
             <div class="tile lama" id="p3-a"><span class="num">Pace 8</span><span class="lbl">Sebelum</span></div>
@@ -286,7 +286,7 @@
 
       <!-- P4 32.02–42.8  "midsole… teknologi ACE… serap hentakan… plus size… 10km steady" -->
       <div id="g-p4" class="clip g-panel" data-start="32.02" data-duration="10.78" data-track-index="2">
-        <div class="panel" id="p4" style="top: 325px">
+        <div class="panel" id="p4" style="top: 871px">
           <span class="chip">Midsole</span>
           <div class="title">Teknologi <span class="g">XTEP ACE</span></div>
           <div class="body split">
@@ -302,7 +302,7 @@
 
       <!-- P5 46.22–54.6  "tapak… TPU plate flexible… tak keras… sesuai beginners" -->
       <div id="g-p5" class="clip g-panel" data-start="46.22" data-duration="8.38" data-track-index="2">
-        <div class="panel" id="p5" style="top: 325px">
+        <div class="panel" id="p5" style="top: 871px">
           <span class="chip">Teknologi tapak</span>
           <div class="title">Disokong <span class="g">TPU plate</span></div>
           <div class="body pills stack">
@@ -315,7 +315,7 @@
 
       <!-- P6 59.46–64.6  "daily jogging sehingga 10km… half marathon pun no problem" -->
       <div id="g-p6" class="clip g-panel" data-start="59.46" data-duration="5.14" data-track-index="2">
-        <div class="panel" id="p6" style="top: 325px">
+        <div class="panel" id="p6" style="top: 934px">
           <span class="chip">Jarak larian</span>
           <div class="body tiles3">
             <div class="tile" id="p6-a"><span class="num">10KM</span><span class="lbl">Jogging harian</span></div>
@@ -324,9 +324,9 @@
         </div>
       </div>
 
-      <!-- P7 64.74–66.6  "material kain dia sangat breathable" — shot berlari: kepala di jalur atas, panel di y≈1100 -->
+      <!-- P7 64.74–66.6  "material kain dia sangat breathable" -->
       <div id="g-p7" class="clip g-panel" data-start="64.74" data-duration="1.86" data-track-index="2">
-        <div class="panel" id="p7" style="top: 1375px">
+        <div class="panel" id="p7" style="top: 949px">
           <span class="chip">Material kain</span>
           <div class="title">Mesh <span class="g">breathable</span></div>
           <div class="body pills">
@@ -404,7 +404,6 @@
       popIn("#p6", 59.46); // "daily"
       popIn("#p6-a", 59.64); // "jogging … 10km"
       pulse("#p6-a", 60.74);
-      tl.set("#p6", { y: 1050 }, 62.27); // potongan ke shot berlari: turun ke y≈1100 supaya muka tak tertutup
       tl.set("#p6-b", { opacity: 0.35 }, 59.46); // malap dulu
       tl.to("#p6-b", { opacity: 1, duration: 0.2 }, 62.8); // "half marathon"
       pulse("#p6-b", 62.8);
