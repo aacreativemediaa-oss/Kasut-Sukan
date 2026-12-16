@@ -210,6 +210,16 @@
       .prows { display: flex; flex-direction: column; gap: 16px; }
       .prow { display: flex; gap: 16px; }
       .rv.h { display: flex; gap: 16px; align-items: flex-start; }
+      /* garisan perbezaan semasa freeze ujian bola */
+      .diff { position: absolute; inset: 0; }
+      .diff svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      .dlbl {
+        position: absolute;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 26px; line-height: 1;
+        text-transform: uppercase; white-space: nowrap;
+        border: 4px solid var(--ink); border-radius: 999px; box-shadow: 6px 6px 0 var(--ink);
+        padding: 10px 20px;
+      }
     </style>
   </head>
   <body>
@@ -299,6 +309,29 @@
             <div class="tile lama" id="p4-a"><span class="num">Biasa</span><span class="lbl kecil">Kasut sukan biasa</span></div>
             <div class="tile" id="p4-b"><span class="num">6 Pro<svg class="dn" viewBox="0 0 44 54"><path d="M22 48V12M8 24L22 8L36 24" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 48V12M8 24L22 8L36 24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="lbl kecil">Lantun lebih tinggi</span></div>
           </div>
+        </div>
+      </div>
+
+      <!-- 49.2–52.92  FREEZE ujian bola: garisan perbezaan ketinggian lantunan (bola biasa y≈1030, bola 6 Pro y≈780) -->
+      <div id="g-diff" class="clip" data-start="49.2" data-duration="3.72" data-track-index="3">
+        <div class="diff">
+          <svg viewBox="0 0 1080 1920">
+            <g id="d-biasa">
+              <line x1="40" y1="1030" x2="1040" y2="1030" stroke="#0b0b0b" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 18" />
+              <line x1="40" y1="1030" x2="1040" y2="1030" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="26 18" />
+            </g>
+            <g id="d-pro">
+              <line x1="40" y1="780" x2="1040" y2="780" stroke="#0b0b0b" stroke-width="14" stroke-linecap="round" />
+              <line x1="40" y1="780" x2="1040" y2="780" stroke="#f23b46" stroke-width="8" stroke-linecap="round" />
+            </g>
+            <g id="d-arr">
+              <path d="M540 1018V792M518 816L540 792L562 816M518 994L540 1018L562 994" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M540 1018V792M518 816L540 792L562 816M518 994L540 1018L562 994" fill="none" stroke="#ffe600" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <span class="dlbl" id="d-l1" style="left: 40px; top: 962px; background: #fff; color: #0b0b0b">Kasut biasa</span>
+          <span class="dlbl" id="d-l2" style="left: 40px; top: 712px; background: #f23b46; color: #fff">6 Pro</span>
+          <span class="dlbl" id="d-l3" style="left: 574px; top: 880px; background: #ffe600; color: #0b0b0b">Lantun lebih tinggi</span>
         </div>
       </div>
 
@@ -448,6 +481,16 @@
       popIn("#p4-b", 48.0); // "6 Pro"
       pulse("#p4-b", 51.96); // "lebih tinggi"
       out("#p4", 52.6);
+
+      // FREEZE ujian bola — garisan perbezaan
+      tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "40px 1030px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 49.2); // "perbezaan"
+      popIn("#d-l1", 49.3);
+      tl.fromTo("#d-pro", { scaleX: 0, transformOrigin: "40px 780px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 49.7); // "antara dua kasut"
+      popIn("#d-l2", 49.8);
+      tl.fromTo("#d-arr", { scaleY: 0, transformOrigin: "540px 1018px" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, 51.52); // "melantun"
+      popIn("#d-l3", 51.6);
+      pulse("#d-l3", 52.08); // "lebih tinggi"
+      tl.to(["#d-biasa", "#d-pro", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], { opacity: 0, duration: 0.12 }, 52.8);
 
       // P5 — foam serap → lantun
       popIn("#p5", 53.9); // "foam"
