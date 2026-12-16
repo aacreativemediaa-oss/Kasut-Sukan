@@ -227,6 +227,10 @@
       .pills.stack .rv { display: flex; justify-content: center; }
       .prow, .rv.h, .split, .pace, .vs, .tiles3, .row { justify-content: center; }
       .meter-wrap { text-align: left; }
+      /* tanpa latar hitam panel: bingkai putih kekal; tulisan putih diberi outline hitam supaya jelas */
+      .panel { background: transparent; }
+      .title, .meter-lbl, .meter-ticks { -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
+      .title .g, .meter-lbl .g { -webkit-text-stroke: 0; }
     </style>
   </head>
   <body>
