@@ -152,7 +152,7 @@
         box-shadow: 0 0 0 3px #fff;
       }
       .meter-fill {
-        position: absolute; left: 0; top: 0; bottom: 0; width: 75%;
+        position: absolute; left: 0; top: 0; bottom: 0; width: 80%;
         background: var(--merah); border-right: 4px solid var(--ink);
         transform-origin: 0% 50%;
       }
@@ -243,12 +243,12 @@
         </div>
       </div>
 
-      <!-- P1 10.52–17.7  "lantunan padu… energy feedback 75%… tinggi sangat" -->
+      <!-- P1 10.52–17.7  "lantunan padu… energy feedback… tinggi sangat" (80% ikut data rujukan) -->
       <div id="g-p1" class="clip g-panel" data-start="10.52" data-duration="7.18" data-track-index="2">
         <div class="panel" id="p1" style="top: 750px">
           <span class="chip">Energy feedback</span>
           <div class="body row">
-            <div class="tile" id="p1-tile" style="width: 230px"><span class="num">75<small>%</small></span></div>
+            <div class="tile" id="p1-tile" style="width: 230px"><span class="num">80<small>%</small></span></div>
             <div class="meter-wrap">
               <div class="meter-lbl">Kadar <span class="g">lantunan</span></div>
               <div class="meter"><div class="meter-fill" id="p1-fill"></div></div>
@@ -366,11 +366,11 @@
       tl.fromTo("#hook-sub", { scale: 1.6, rotation: -2, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.26, ease: "power4.out" }, 3.24); // "upgrade kasut ni"
       out(["#hook-1", "#hook-sub"], 5.6);
 
-      // P1 — energy feedback 75%
+      // P1 — energy feedback 80%
       popIn("#p1", 10.52); // "lantunan"
       popIn("#p1-tile", 10.66);
       tl.fromTo("#p1-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 14.2); // "lebih kurang"
-      pulse("#p1-tile", 14.88); // "75%"
+      pulse("#p1-tile", 14.88); // "75%" (dipapar 80% ikut data rujukan)
       pulse("#p1-tile", 16.36); // "tinggi"
       out("#p1", 17.7);
 
