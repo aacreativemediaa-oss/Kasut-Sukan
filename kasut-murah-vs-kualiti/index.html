@@ -227,10 +227,13 @@
       .pills.stack .rv { display: flex; justify-content: center; }
       .prow, .rv.h, .split, .pace, .vs, .tiles3, .row { justify-content: center; }
       .meter-wrap { text-align: left; }
-      /* tanpa latar hitam panel: bingkai putih kekal; tulisan putih diberi outline hitam supaya jelas */
-      .panel { background: transparent; }
+      /* tanpa latar hitam dan tanpa bingkai putih panel; tulisan putih diberi outline hitam supaya jelas */
+      .panel { background: transparent; border: none; }
       .title, .meter-lbl, .meter-ticks { -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
       .title .g, .meter-lbl .g { -webkit-text-stroke: 0; }
+      /* ujian bola: label setiap kasut berasingan, berpusat di bawah tapak kasut masing-masing (tapak berakhir y≈1378) */
+      .solo { position: absolute; top: 1400px; width: 375px; transform: scale(0.8); transform-origin: 50% 0; }
+      .solo-chip { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; }
     </style>
   </head>
   <body>
@@ -318,14 +321,14 @@
         </div>
       </div>
 
-      <!-- P5 38.92–47.3  ujian lantunan (jalur hitam atas; kiri = kasut biasa, kanan = 2000KM 6) -->
-      <div id="g-p5" class="clip g-panel" data-start="38.92" data-duration="8.38" data-track-index="2">
-        <div class="panel" id="p5" style="top: 238px">
-          <span class="chip">Ujian bola pemberat</span>
-          <div class="body vs">
-            <div class="tile lama" id="p5-a"><span class="num">Biasa</span><span class="lbl kecil">Kasut sukan biasa</span></div>
-            <div class="tile" id="p5-b"><span class="num">Xtep<svg class="dn" viewBox="0 0 44 54"><path d="M22 48V12M8 24L22 8L36 24" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 48V12M8 24L22 8L36 24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="lbl kecil">Lantun lebih tinggi</span></div>
-          </div>
+      <!-- P5 38.92–47.3  ujian lantunan: label berasingan di bawah tapak kasut (kiri = kasut biasa, kanan = 2000KM 6) -->
+      <div id="g-p5" class="clip" data-start="38.92" data-duration="8.38" data-track-index="2">
+        <div class="solo-chip" id="p5"><span class="chip">Ujian bola pemberat</span></div>
+        <div class="solo" style="left: 75px">
+          <div class="tile lama" id="p5-a"><span class="num">Biasa</span><span class="lbl kecil">Kasut sukan biasa</span></div>
+        </div>
+        <div class="solo" style="left: 629px">
+          <div class="tile" id="p5-b"><span class="num">Xtep<svg class="dn" viewBox="0 0 44 54"><path d="M22 48V12M8 24L22 8L36 24" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M22 48V12M8 24L22 8L36 24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="lbl kecil">Lantun lebih tinggi</span></div>
         </div>
       </div>
 
@@ -504,7 +507,7 @@
       popIn("#p5-a", 40.1); // "kasut sukan biasa"
       popIn("#p5-b", 41.32); // "kasut Xtep 2000KM 6"
       pulse("#p5-b", 46.04); // "lebih tinggi"
-      out("#p5", 47.3);
+      out(["#p5", "#p5-a", "#p5-b"], 47.3);
 
       // Garisan perbezaan ketinggian lantunan
       tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "40px 995px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 43.9); // "perbezaan"
