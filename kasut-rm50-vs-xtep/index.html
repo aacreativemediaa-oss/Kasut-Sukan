@@ -18,12 +18,12 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
       .clip { position: absolute; inset: 0; }
-      /* infografik dikecilkan 20%; semua tulisan di tengah video: berpusat (y≈960), kecuali shot melutut (tepat di atas kepala, kepala y≈450–860) dan ujian bola (jalur hitam atas) */
+      /* infografik dikecilkan 20%; semua tulisan di tengah video: berpusat (y≈960), kecuali ujian bola (jalur hitam atas) */
       .g-panel { transform-origin: 540px 0; transform: scale(0.8); }
       #footage { width: 1080px; height: 1920px; object-fit: cover; }
 
       /* ---------- HOOK ---------- */
-      .hook { position: absolute; left: 99px; width: 882px; top: 170px; text-align: center; }
+      .hook { position: absolute; left: 99px; width: 882px; top: 880px; text-align: center; }
       .hook-line {
         display: block;
         font-family: "Anton", sans-serif;
@@ -261,7 +261,7 @@
       <!-- Footage asal: potongan, warna dan audio tak diubah -->
       <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="92.96" data-has-audio="true" data-track-index="0" playsinline></video>
 
-      <!-- 0.0–8.7  HOOK + SUB HOOK (berpusat; tepat di atas kepala, kepala bermula y≈450) -->
+      <!-- 0.0–8.7  HOOK + SUB HOOK (tengah video) -->
       <div id="g-hook" class="clip" data-start="0" data-duration="8.7" data-track-index="1">
         <div class="hook">
           <span class="hook-line" id="hook-1">Kasut <span class="k-merah" id="hook-k">RM50</span> vs</span>
@@ -270,9 +270,9 @@
         </div>
       </div>
 
-      <!-- P1 8.86–15.26  "lembik… tapak kaki korang memang cepat sakit" (di atas kepala) -->
+      <!-- P1 8.86–15.26  "lembik… tapak kaki korang memang cepat sakit" -->
       <div id="g-p1" class="clip g-panel" data-start="8.86" data-duration="6.4" data-track-index="2">
-        <div class="panel" id="p1" style="top: 325px">
+        <div class="panel" id="p1" style="top: 1100px">
           <span class="chip">Kasut RM50</span>
           <div class="body prow">
             <span class="pill x" id="p1-a"><svg class="tick"><use href="#ic-x" /></svg>Lembik</span><span class="pill x" id="p1-b"><svg class="tick"><use href="#ic-x" /></svg>Tapak kaki cepat sakit</span>
@@ -280,17 +280,17 @@
         </div>
       </div>
 
-      <!-- P2 15.44–21.44  "harga dia mahal sikit je daripada tadi" (di atas kepala) -->
+      <!-- P2 15.44–21.44  "harga dia mahal sikit je daripada tadi" -->
       <div id="g-p2" class="clip g-panel" data-start="15.44" data-duration="6.0" data-track-index="2">
-        <div class="panel" id="p2" style="top: 375px">
+        <div class="panel" id="p2" style="top: 1134px">
           <span class="chip">Kasut Xtep 6 Pro</span>
           <div class="title">Harga mahal <span class="g">sikit je</span></div>
         </div>
       </div>
 
-      <!-- P3 22.68–27.94  "lantunan tu tinggi gila… energy return" (80% ikut data rujukan; di atas kepala) -->
+      <!-- P3 22.68–27.94  "lantunan tu tinggi gila… energy return" (80% ikut data rujukan) -->
       <div id="g-p3" class="clip g-panel" data-start="22.68" data-duration="5.26" data-track-index="2">
-        <div class="panel" id="p3" style="top: 300px">
+        <div class="panel" id="p3" style="top: 1090px">
           <span class="chip">Xtep 2000KM 6 Pro</span>
           <div class="body row">
             <div class="tile" id="p3-tile" style="width: 230px"><span class="num">80<small>%</small></span></div>
@@ -303,9 +303,9 @@
         </div>
       </div>
 
-      <!-- P4 28.68–33.58  "rasa melantun, rasa bouncy" (di atas kepala) -->
+      <!-- P4 28.68–33.58  "rasa melantun, rasa bouncy" -->
       <div id="g-p4" class="clip g-panel" data-start="28.68" data-duration="4.9" data-track-index="2">
-        <div class="panel" id="p4" style="top: 375px">
+        <div class="panel" id="p4" style="top: 1134px">
           <span class="chip">Lari &amp; jogging</span>
           <div class="title">Rasa <span class="g">melantun</span> &amp; <span class="g">bouncy</span></div>
         </div>
