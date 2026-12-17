@@ -236,6 +236,12 @@
       .solo .tile { display: inline-block; white-space: nowrap; padding: 8px 22px 10px; }
       .solo .num { font-size: 52px; }
       .solo-chip { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; }
+      /* latar merah ditukar kepada kuning; tulisan di atas kuning jadi hitam */
+      .chip { background: #ffe600; color: var(--ink); }
+      .title .g, .meter-lbl .g, .g { background: #ffe600; color: var(--ink); }
+      .tile:not(.lama) { background: #ffe600; }
+      .pill.merah { background: #ffe600; color: var(--ink); }
+      .meter-fill { background: #ffe600; }
     </style>
   </head>
   <body>
@@ -306,7 +312,7 @@
             </g>
           </svg>
           <span class="dlbl" id="d-l1" style="left: 40px; top: 964px; background: #fff; color: #0b0b0b">Kasut biasa</span>
-          <span class="dlbl" id="d-l2" style="left: 40px; top: 714px; background: #f23b46; color: #fff">6 Pro</span>
+          <span class="dlbl" id="d-l2" style="left: 40px; top: 714px; background: #ffe600; color: #0b0b0b">6 Pro</span>
           <span class="dlbl" id="d-l3" style="left: 574px; top: 880px; background: #ffe600; color: #0b0b0b">Energy feedback tinggi</span>
         </div>
       </div>
