@@ -11,7 +11,7 @@
 
       :root {
         /* Tema warna Xtep: merah, hitam, putih */
-        --merah: #f23b46;
+        --merah: #f5626b; /* merah Xtep dicairkan sikit (20% putih) */
         --ink: #0b0b0b;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -236,12 +236,6 @@
       .solo .tile { display: inline-block; white-space: nowrap; padding: 8px 22px 10px; }
       .solo .num { font-size: 52px; }
       .solo-chip { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; }
-      /* latar merah ditukar kepada kuning; tulisan di atas kuning jadi hitam */
-      .chip { background: #ffe600; color: var(--ink); }
-      .title .g, .meter-lbl .g, .g { background: #ffe600; color: var(--ink); }
-      .tile:not(.lama) { background: #ffe600; }
-      .pill.merah { background: #ffe600; color: var(--ink); }
-      .meter-fill { background: #ffe600; }
     </style>
   </head>
   <body>
@@ -304,7 +298,7 @@
             </g>
             <g id="d-pro">
               <line x1="40" y1="782" x2="1040" y2="782" stroke="#0b0b0b" stroke-width="14" stroke-linecap="round" />
-              <line x1="40" y1="782" x2="1040" y2="782" stroke="#f23b46" stroke-width="8" stroke-linecap="round" />
+              <line x1="40" y1="782" x2="1040" y2="782" stroke="#f5626b" stroke-width="8" stroke-linecap="round" />
             </g>
             <g id="d-arr">
               <path d="M540 1020V794M518 818L540 794L562 818M518 996L540 1020L562 996" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
@@ -312,7 +306,7 @@
             </g>
           </svg>
           <span class="dlbl" id="d-l1" style="left: 40px; top: 964px; background: #fff; color: #0b0b0b">Kasut biasa</span>
-          <span class="dlbl" id="d-l2" style="left: 40px; top: 714px; background: #ffe600; color: #0b0b0b">6 Pro</span>
+          <span class="dlbl" id="d-l2" style="left: 40px; top: 714px; background: #f5626b; color: #fff">6 Pro</span>
           <span class="dlbl" id="d-l3" style="left: 574px; top: 880px; background: #ffe600; color: #0b0b0b">Energy feedback tinggi</span>
         </div>
       </div>
