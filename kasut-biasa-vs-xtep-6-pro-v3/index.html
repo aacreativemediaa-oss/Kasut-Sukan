@@ -314,28 +314,6 @@
         </div>
       </div>
 
-      <!-- B1 0.76–5.75 bawah hook (zon selamat): "lari pace 10 ke bawah ... upgrade" -->
-      <div id="g-b1" class="clip g-panel" data-start="0.76" data-duration="4.99" data-track-index="3">
-        <div class="panel bar-bawah" id="b1">
-          <span class="chip">Tahun 2027</span>
-          <div class="title">Lari <span class="g">pace 10 ke bawah?</span></div>
-          <div class="pills stack">
-            <div class="rv" id="b1-r"><span class="pill merah" id="b1-a"><svg class="tick"><use href="#ic-tick" /></svg>Boleh upgrade 6 Pro</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- B2 5.9–10.55 bawah hook (zon selamat): "jangan pakai kasut biasa ... sakit kaki" -->
-      <div id="g-b2" class="clip g-panel" data-start="5.9" data-duration="4.65" data-track-index="3">
-        <div class="panel bar-bawah" id="b2">
-          <span class="chip">Belah kiri</span>
-          <div class="title">Jangan pakai <span class="g">kasut biasa</span></div>
-          <div class="pills stack">
-            <div class="rv" id="b2-r"><span class="pill" id="b2-a"><svg class="tick salah"><use href="#ic-x" /></svg>Buat sakit kaki</span></div>
-          </div>
-        </div>
-      </div>
-
       <!-- 11.3–14.9 bola pegun (9.58–14.96): garisan perbezaan (bola kasut biasa y≈1004, bola 6 Pro y≈790) -->
       <div id="g-diff" class="clip" data-start="11.3" data-duration="3.6" data-track-index="4">
         <div class="diff">
@@ -528,10 +506,6 @@
       pulse("#s-a", 7.44);
       pulse("#s-b", 13.64);
       out(["#s-a", "#s-b"], 16.2);
-
-      // jalur bawah
-      growPanel("b1", 0.76, 3.86, 5.75, 1.24);
-      growPanel("b2", 5.9, 9.84, 10.55, 6.98);
 
       // garisan perbezaan (bola pegun 9.58–14.96)
       tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "40px 1004px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 11.34);
