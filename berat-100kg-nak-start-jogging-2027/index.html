@@ -321,28 +321,6 @@
         </div>
       </div>
 
-      <!-- P1 6.82–11.4 jalur hitam atas: "memang sakit tumit dan sakit lutut" -->
-      <div id="g-p1" class="clip g-panel" data-start="6.82" data-duration="4.58" data-track-index="2">
-        <div class="panel" id="p1" style="top: 313px">
-          <span class="chip">Kasut sukan biasa</span>
-          <div class="body hrow">
-            <span class="pill" id="p1-a"><svg class="tick salah"><use href="#ic-x" /></svg>Sakit tumit</span>
-            <span class="pill" id="p1-b"><svg class="tick salah"><use href="#ic-x" /></svg>Sakit lutut</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- P3 12.78–20.4 jalur hitam atas: "sebelah kanan, kasut Xtep 2000KM 6 Pro, model terbaru" -->
-      <div id="g-p3" class="clip g-panel" data-start="12.78" data-duration="7.62" data-track-index="2">
-        <div class="panel" id="p3" style="top: 279px">
-          <span class="chip">Sebelah kanan</span>
-          <div class="title">Xtep 2000KM <span class="g">6 Pro</span></div>
-          <div class="pills stack">
-            <div class="rv" id="p3-r"><span class="pill merah" id="p3-a"><svg class="tick"><use href="#ic-tick" /></svg>Model terbaru</span></div>
-          </div>
-        </div>
-      </div>
-
       <!-- 10.02–20.4 bola pegun 10.01–15.09: garisan lantunan (bola kasut biasa y≈1050, bola 6 Pro y≈825) -->
       <div id="g-diff" class="clip" data-start="10.02" data-duration="10.38" data-track-index="4">
         <div class="diff">
@@ -514,13 +492,6 @@
       pulse("#s-b", 14.14);
       out(["#s-a", "#s-b"], 20.4);
 
-      // P1 sakit tumit / lutut
-      popIn("#p1", 6.82);
-      hide(["#p1-a", "#p1-b"], 6.82);
-      popIn("#p1-a", 7.26);
-      popIn("#p1-b", 8.0);
-      out("#p1", 11.4);
-
       // garisan lantunan
       tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "70px 1050px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 10.02);
       popIn("#d-l1", 10.44);
@@ -530,9 +501,6 @@
       popIn("#d-l3", 17.7);
       pulse("#d-l3", 18.06);
       out(["#d-biasa", "#d-pro", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], 20.4);
-
-      // P3 Xtep 6 Pro, model terbaru
-      growPanel("p3", 12.78, 15.2, 20.4, 14.14);
 
       // P5 serap -> lantun
       popIn("#p5", 20.46);
