@@ -302,11 +302,11 @@
       <!-- Footage asal: potongan, warna dan audio tak diubah (tiada VO: grafik masuk ikut permulaan shot). Semua tulisan dalam zon selamat TikTok -->
       <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="70.52" data-has-audio="true" data-track-index="0" playsinline></video>
 
-      <!-- 0–3.55 HOOK (shot 1 treadmill): di bawah dagu supaya muka tak tertutup -->
+      <!-- 0–3.55 HOOK + sub hook kecil (shot 1 treadmill): di bawah dagu supaya muka tak tertutup -->
       <div id="g-hook" class="clip" data-start="0" data-duration="3.55" data-track-index="1">
         <div class="hook">
           <span class="hook-line" id="hook-1">Kasut Running <span class="k-merah" id="hook-k">2027</span></span>
-          <span class="hook-line" id="hook-2">(<span class="k-merah" id="hook-k2">Xtep 2000KM 6 Pro</span>)</span>
+          <span class="hook-line" id="hook-2" style="font-size: 54px; margin-top: 8px; -webkit-text-stroke: 8px #0b0b0b"><span class="k-merah" id="hook-k2" style="-webkit-text-stroke: 8px #0b0b0b">Xtep 2000KM 6 Pro</span></span>
         </div>
       </div>
 
@@ -343,13 +343,17 @@
         </div>
       </div>
 
-      <!-- PM 25.52–39.95 Shot 7–9 kaki + shot 10 berlari (tengah, muka bebas): "midsole yang padat, tak pedih tapak bila berjogging atau running" -->
+      <!-- PM 25.52–39.95 Shot 7–9 kaki (atas sikit dari kasut) + shot 10 berlari (badan, muka bebas): "midsole padat & responsif, bukan hanya serap hentakan, tapi lantunkan semula tenaga ke depan" -->
       <div id="g-pm" class="clip g-panel" data-start="25.52" data-duration="14.43" data-track-index="2">
-        <div class="panel" id="pm" style="top: 1057px">
-          <div class="title">Midsole yang <span class="g">padat</span></div>
-          <div class="pills stack">
-            <div class="rv" id="pm-r1"><span class="pill merah" id="pm-a1"><svg class="tick"><use href="#ic-tick" /></svg>Tak pedih tapak</span></div>
-            <div class="rv" id="pm-r2"><span class="pill" id="pm-a2"><svg class="tick"><use href="#ic-tick" /></svg>Bila berjogging atau running</span></div>
+        <div class="panel" id="pm" style="top: 679px">
+          <div class="title">Midsole padat &amp; <span class="g">responsif</span></div>
+          <div class="body pace">
+            <div class="tile lama" id="pm-x"><span class="num">Serap</span><span class="lbl kecil">Hentakan</span></div>
+            <svg class="arrow" id="pm-arr" viewBox="0 0 120 70">
+              <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#0b0b0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="tile kuning" id="pm-y"><span class="num">Lantun</span><span class="lbl kecil">Tenaga ke depan</span></div>
           </div>
 
         </div>
@@ -384,17 +388,11 @@
         </div>
       </div>
 
-      <!-- P8 45.7–50.45 Shot 12 ujian bola (dalam frame video, bukan jalur hitam atas): "impak diserap dan dilantunkan semula ke depan" -->
+      <!-- P8 45.7–50.45 Shot 12 ujian bola (dalam frame video, bukan jalur hitam atas): "perbezaan energy return kasut biasa dan Xtep 6 Pro" -->
       <div id="g-p8" class="clip g-panel" data-start="45.7" data-duration="4.75" data-track-index="2">
         <div class="panel" id="p8" style="top: 640px">
-          <div class="body pace" style="margin-top: 0">
-            <div class="tile lama" id="p8-x"><span class="num">Serap</span><span class="lbl kecil">Impak diserap</span></div>
-            <svg class="arrow" id="p8-arr" viewBox="0 0 120 70">
-              <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#0b0b0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="tile kuning" id="p8-y"><span class="num">Lantun</span><span class="lbl kecil">Semula ke depan</span></div>
-          </div>
+          <span class="chip">Kasut biasa vs Xtep 6 Pro</span>
+          <div class="title">Perbezaan <span class="g">energy return</span></div>
 
         </div>
       </div>
@@ -507,15 +505,14 @@
       paceStack("pb", 8.12, 8.8, 16.5);
       paceStack("pc", 16.63, 17.3, 25.4);
 
-      // PM midsole padat
+      // PM midsole padat & responsif: serap -> lantun ikut shot
       popIn("#pm", 25.52);
       pulse("#pm .g", 26.3);
-      growRow("#pm-r1", 29.39);
-      hide(["#pm-a1", "#pm-a2"], 25.52);
-      slideIn("#pm-a1", 29.45);
-      growRow("#pm-r2", 32.35);
-      slideIn("#pm-a2", 32.41);
-      pulse("#pm-a1", 36.8);
+      hide(["#pm-x", "#pm-arr", "#pm-y"], 25.52);
+      popIn("#pm-x", 29.45);
+      tl.fromTo("#pm-arr", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 32.35);
+      popIn("#pm-y", 32.75);
+      pulse("#pm-y", 36.8);
       out("#pm", 39.95);
 
       // P7 80% energy return
@@ -536,13 +533,9 @@
       pulse("#s-b", 52.5);
       out(["#s-a", "#s-b"], 54.5);
 
-      // P8 serap -> lantun
+      // P8 perbezaan energy return
       popIn("#p8", 45.7);
-      hide(["#p8-x", "#p8-arr", "#p8-y"], 45.7);
-      popIn("#p8-x", 45.8);
-      tl.fromTo("#p8-arr", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 47.2);
-      popIn("#p8-y", 47.8);
-      pulse("#p8-y", 49.0);
+      pulse("#p8 .g", 46.6);
       out("#p8", 50.45);
 
       // garisan lantunan
