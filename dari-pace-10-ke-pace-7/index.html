@@ -304,8 +304,8 @@
       <!-- 0–5.55 HOOK: rapat di atas frame video ujian bola (video bermula y=470) -->
       <div id="g-hook" class="clip" data-start="0" data-duration="5.55" data-track-index="1">
         <div class="hook">
-          <span class="hook-line" id="hook-1" style="font-size: 74px">Tahun <span class="k-merah" id="hook-k">2027</span>,</span>
-          <span class="hook-line" id="hook-2" style="font-size: 74px">dapat <span class="k-merah" id="hook-k2">pace 10</span> ke bawah</span>
+          <span class="hook-line" id="hook-1" style="font-size: 74px">Dari <span class="k-merah" id="hook-k">pace 10</span></span>
+          <span class="hook-line" id="hook-2" style="font-size: 74px">ke <span class="k-merah" id="hook-k2">pace 7</span></span>
         </div>
       </div>
 
@@ -512,8 +512,8 @@
       // hook (VO "lari pace 10 ke atas, tahun 2027 ni ... upgrade")
       tl.fromTo("#hook-1", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.0);
       tl.fromTo("#hook-2", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.4);
-      pulse("#hook-k2", 0.64);
-      pulse("#hook-k", 2.18);
+      pulse("#hook-k", 0.64);
+      pulse("#hook-k2", 2.18);
       pulse("#hook-k2", 3.84);
       out(["#hook-1", "#hook-2"], 5.55);
 
