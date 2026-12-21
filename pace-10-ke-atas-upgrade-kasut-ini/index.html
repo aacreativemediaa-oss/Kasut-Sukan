@@ -381,7 +381,7 @@
 
       <!-- P7 26.02–30.2 kaki (atas sikit dari kasut, naik bila shot 28.97): "rasa efek melantun, rasa lebih ringan" -->
       <div id="g-p7" class="clip g-panel" data-start="26.02" data-duration="4.18" data-track-index="2">
-        <div class="panel" id="p7" style="top: 1083px">
+        <div class="panel" id="p7" style="top: 660px">
           <span class="chip">Bila berjogging</span>
           <div class="title">Rasa lebih <span class="g">melantun</span></div>
           <div class="pills stack">
@@ -393,7 +393,7 @@
 
       <!-- P8 30.28–32.35 kaki (atas kasut): "senang je nak maintain Pace 10 ke bawah" -->
       <div id="g-p8" class="clip g-panel" data-start="30.28" data-duration="2.07" data-track-index="2">
-        <div class="panel" id="p8" style="top: 1150px">
+        <div class="panel" id="p8" style="top: 949px">
           <div class="title">Senang maintain <span class="g">Pace 10</span></div>
 
         </div>
@@ -401,7 +401,7 @@
 
       <!-- P10 32.47–34.9 kaki (atas kasut): "untuk beginners, jangan risau" -->
       <div id="g-p10" class="clip g-panel" data-start="32.47" data-duration="2.43" data-track-index="2">
-        <div class="panel" id="p10" style="top: 1078px">
+        <div class="panel" id="p10" style="top: 806px">
           <div class="tile kuning pace-tile" id="p10-tile"><span class="num">Beginners</span></div>
           <div class="pills stack">
             <div class="rv" id="p10-r"><span class="pill " id="p10-a"><svg class="tick"><use href="#ic-tick" /></svg>Jangan risau</span></div>
@@ -547,7 +547,7 @@
 
       // P7 rasa melantun, ringan (naik bila shot kaki kedua)
       growPanel("p7", 26.02, 28.68, 30.2, 28.12);
-      tl.set("#p7", { y: 0 }, 28.97);
+      tl.set("#p7", { y: 156 }, 28.97);
 
       // P8 maintain pace 10
       popIn("#p8", 30.28);
@@ -556,6 +556,7 @@
 
       // P10 beginners
       paceStack("p10", 32.47, 34.1, 34.9);
+      tl.set("#p10", { y: -200 }, 33.03);
 
       // P12 tanpa plate keras, fleksibel, melentur
       growPanel("p12", 34.95, 38.84, 40.45, 37.48);
