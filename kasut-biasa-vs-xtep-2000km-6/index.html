@@ -364,8 +364,8 @@
         </div>
       </div>
 
-      <!-- P6 16.72–19.52 ujian bola: "bola melantun lebih tinggi pada kasut Xtep" -->
-      <div id="g-p6" class="clip g-panel" data-start="16.72" data-duration="2.8" data-track-index="2">
+      <!-- P6 16.72–20.39 ujian bola (sehingga bola mula bergerak semula): "bola melantun lebih tinggi pada kasut Xtep" -->
+      <div id="g-p6" class="clip g-panel" data-start="16.72" data-duration="3.67" data-track-index="2">
         <div class="panel" id="p6" style="top: 640px">
           <span class="chip">Kasut Xtep</span>
           <div class="title">Bola melantun <span class="g">lebih tinggi</span></div>
@@ -373,8 +373,8 @@
         </div>
       </div>
 
-      <!-- 16.1–21.08 bola pegun 16.10–20.39: garisan lantunan (kasut biasa y≈LB, Xtep y≈LP) -->
-      <div id="g-diff" class="clip" data-start="16.1" data-duration="4.98" data-track-index="4">
+      <!-- 16.1–20.39 hanya semasa bola pegun 16.10–20.39: garisan lantunan (kasut biasa y≈LB, Xtep y≈LP) -->
+      <div id="g-diff" class="clip" data-start="16.1" data-duration="4.29" data-track-index="4">
         <div class="diff">
           <svg viewBox="0 0 1080 1920">
             <g id="d-biasa">
@@ -396,8 +396,8 @@
         </div>
       </div>
 
-      <!-- P7 19.58–27.74 ujian bola (langit) + kaki (atas kasut) + melutut (atas kepala): "bukan sekadar serap impak, tapi lantunkan semula energi ke atas" -->
-      <div id="g-p7" class="clip g-panel" data-start="19.58" data-duration="8.16" data-track-index="2">
+      <!-- P7 21.13–27.74 kaki (atas kasut) + melutut (atas kepala): "bukan sekadar serap impak, tapi lantunkan semula energi ke atas" -->
+      <div id="g-p7" class="clip g-panel" data-start="21.13" data-duration="6.61" data-track-index="2">
         <div class="panel" id="p7" style="top: 630px">
           <span class="chip">Tapak kasut ni</span>
           <div class="body pace">
@@ -580,7 +580,7 @@
       // P6 lebih tinggi
       popIn("#p6", 16.72);
       pulse("#p6 .g", 17.7);
-      out("#p6", 19.52);
+      out("#p6", 20.39);
 
       // garisan lantunan
       tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "70px 1028px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 16.1);
@@ -590,12 +590,14 @@
       tl.fromTo("#d-arr", { scaleY: 0, transformOrigin: "540px 1028px" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, 17.34);
       popIn("#d-l3", 17.7);
       pulse("#d-l3", 18.9);
-      out(["#d-biasa", "#d-pro", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], 21.08);
+      out(["#d-biasa", "#d-pro", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], 20.39);
 
       // P7 serap -> lantun
-      popIn("#p7", 19.58);
-      hide(["#p7-x", "#p7-arr", "#p7-y"], 19.58);
-      popIn("#p7-x", 22.78);
+      popIn("#p7", 21.13);
+      hide(["#p7-arr", "#p7-y"], 21.13);
+      hide("#p7-x", 21.13);
+      popIn("#p7-x", 21.18);
+      pulse("#p7-x", 22.78);
       tl.fromTo("#p7-arr", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 24.76);
       popIn("#p7-y", 25.74);
       pulse("#p7-y", 27.36);
