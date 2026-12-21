@@ -309,8 +309,8 @@
         </div>
       </div>
 
-      <!-- PA 0.8–3.7 Shot 1 treadmill kasut hijau (tengah, bawah hook) -->
-      <div id="g-pa" class="clip g-panel" data-start="0.8" data-duration="2.9" data-track-index="2">
+      <!-- PA 0.8–8.0 Shot 1 treadmill (tengah bawah hook, naik ke paras paha bila shot 3.85) -->
+      <div id="g-pa" class="clip g-panel" data-start="0.8" data-duration="7.2" data-track-index="2">
         <div class="panel" id="pa" style="top: 1078px">
           <div class="tile kuning pace-tile" id="pa-tile"><span class="num">Pace 12</span></div>
           <div class="pills stack">
@@ -320,8 +320,8 @@
         </div>
       </div>
 
-      <!-- PB 3.85–11.82 Shot 1b–2 treadmill (paras paha) -->
-      <div id="g-pb" class="clip g-panel" data-start="3.85" data-duration="7.97" data-track-index="2">
+      <!-- PB 8.17–16.4 Shot 2–3 treadmill (paras paha) -->
+      <div id="g-pb" class="clip g-panel" data-start="8.17" data-duration="8.23" data-track-index="2">
         <div class="panel" id="pb" style="top: 615px">
           <div class="tile kuning pace-tile" id="pb-tile"><span class="num">Pace 6:30</span></div>
           <div class="pills stack">
@@ -331,22 +331,13 @@
         </div>
       </div>
 
-      <!-- PC 11.97–20.56 Shot 3–4 treadmill (paras paha) -->
-      <div id="g-pc" class="clip g-panel" data-start="11.97" data-duration="8.59" data-track-index="2">
+      <!-- PC 16.55–24.85 Shot 4–5 treadmill (paras paha) -->
+      <div id="g-pc" class="clip g-panel" data-start="16.55" data-duration="8.3" data-track-index="2">
         <div class="panel" id="pc" style="top: 615px">
           <div class="tile kuning pace-tile" id="pc-tile"><span class="num">Pace 4</span></div>
           <div class="pills stack">
             <div class="rv" id="pc-r"><span class="pill " id="pc-a"><svg class="tick"><use href="#ic-tick" /></svg>Selalu join event running</span></div>
           </div>
-
-        </div>
-      </div>
-
-      <!-- P5 20.7–24.85 Shot 5 treadmill: "event full marathon pun masih steady" -->
-      <div id="g-p5" class="clip g-panel" data-start="20.7" data-duration="4.15" data-track-index="2">
-        <div class="panel" id="p5" style="top: 666px">
-          <span class="chip">Event full marathon</span>
-          <div class="title">Masih <span class="g">steady</span></div>
 
         </div>
       </div>
@@ -369,7 +360,7 @@
 
       <!-- P7 34.0–39.2 Shot 8 melutut (paras kepala, tak kena kasut dilambung) -->
       <div id="g-p7" class="clip g-panel" data-start="34.0" data-duration="5.2" data-track-index="2">
-        <div class="panel" id="p7" style="top: 540px">
+        <div class="panel" id="p7" style="top: 600px">
           <span class="chip">Xtep 2000KM 6 Pro</span>
           <div class="body row">
             <div class="tile kuning" id="p7-tile" style="width: 230px"><span class="num">80<small>%</small></span></div>
@@ -380,10 +371,7 @@
             </div>
           </div>
           <div class="pills stack">
-            <div class="rv" id="p7-r"><span class="pill merah" id="p7-a"><svg class="tick"><use href="#ic-tick" /></svg>Paling tinggi untuk daily trainer</span></div>
-          </div>
-          <div class="pills stack">
-            <div class="rv" id="p7b-r"><span class="pill merah" id="p7b-a"><svg class="tick"><use href="#ic-tick" /></svg>Rasa melantun bila jogging</span></div>
+            <div class="rv" id="p7-r"><span class="pill merah" id="p7-a"><svg class="tick"><use href="#ic-tick" /></svg>Rasa melantun bila jogging</span></div>
           </div>
 
         </div>
@@ -523,17 +511,13 @@
       out(["#hook-1", "#hook-2"], 3.6);
 
       // pace (tanpa VO): masuk ikut shot
-      paceStack("pa", 0.8, 1.6, 3.7);
-      paceStack("pb", 3.85, 4.6, 11.82);
-      pulse("#pb-tile", 8.3);
-      paceStack("pc", 11.97, 12.7, 20.56);
-      pulse("#pc-tile", 16.65);
-
-      // P5 full marathon, steady
-      popIn("#p5", 20.7);
-      pulse("#p5 .g", 21.5);
-      pulse("#p5 .g", 23.5);
-      out("#p5", 24.85);
+      paceStack("pa", 0.8, 1.6, 8.0);
+      tl.set("#pa", { y: -463 }, 3.85);
+      pulse("#pa-tile", 3.95);
+      paceStack("pb", 8.17, 8.9, 16.4);
+      pulse("#pb-tile", 12.05);
+      paceStack("pc", 16.55, 17.25, 24.85);
+      pulse("#pc-tile", 20.75);
 
       // PM midsole padat & responsif: serap -> lantun ikut shot
       popIn("#pm", 24.98);
@@ -555,10 +539,7 @@
       hide("#p7-a", 34.0);
       slideIn("#p7-a", 35.4);
       pulse("#p7-tile", 37.0);
-      growRow("#p7b-r", 36.74);
-      hide("#p7b-a", 34.0);
-      slideIn("#p7b-a", 36.8);
-      pulse("#p7b-a", 38.3);
+      pulse("#p7-a", 38.3);
       out("#p7", 39.2);
 
       // ujian bola: label kasut
