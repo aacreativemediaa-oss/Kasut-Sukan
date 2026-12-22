@@ -309,8 +309,8 @@
         </div>
       </div>
 
-      <!-- PA 1.0–8.9 shot 1–2 treadmill (paras paha / badan, muka bebas) -->
-      <div id="g-pa" class="clip g-panel" data-start="1.0" data-duration="7.9" data-track-index="2">
+      <!-- PA 1.0–8.21 (tamat pada potongan shot 8.21) shot 1–2 treadmill (paras paha / badan, muka bebas) -->
+      <div id="g-pa" class="clip g-panel" data-start="1.0" data-duration="7.21" data-track-index="2">
         <div class="panel" id="pa" style="top: 812px">
           <div class="tile kuning pace-tile" id="pa-tile"><span class="num">Pace 12</span></div>
           <div class="pills stack">
@@ -320,8 +320,8 @@
         </div>
       </div>
 
-      <!-- PB 9.0–18.9 shot 3–4 treadmill -->
-      <div id="g-pb" class="clip g-panel" data-start="9.0" data-duration="9.9" data-track-index="2">
+      <!-- PB 8.22–17.83 (mula pada shot close-up 8.21) shot 3–4 treadmill -->
+      <div id="g-pb" class="clip g-panel" data-start="8.22" data-duration="9.61" data-track-index="2">
         <div class="panel" id="pb" style="top: 812px">
           <div class="tile kuning pace-tile" id="pb-tile"><span class="num">Pace 6:30</span></div>
           <div class="pills stack">
@@ -331,8 +331,8 @@
         </div>
       </div>
 
-      <!-- PC 19.0–26.25 shot 5–6 treadmill -->
-      <div id="g-pc" class="clip g-panel" data-start="19.0" data-duration="7.25" data-track-index="2">
+      <!-- PC 17.84–26.25 (mula pada shot close-up 17.83) shot 5–6 treadmill -->
+      <div id="g-pc" class="clip g-panel" data-start="17.84" data-duration="8.41" data-track-index="2">
         <div class="panel" id="pc" style="top: 812px">
           <div class="tile kuning pace-tile" id="pc-tile"><span class="num">Pace 4</span></div>
           <div class="pills stack">
@@ -504,13 +504,13 @@
       out(["#hook-1", "#hook-2"], 4.0);
 
       // treadmill (tanpa VO): masuk ikut shot
-      paceStack("pa", 1.0, 1.8, 8.9);
+      paceStack("pa", 1.0, 1.8, 8.21);
       pulse("#pa-tile", 4.3);
-      pulse("#pa-tile", 7.4);
-      paceStack("pb", 9.0, 9.7, 18.9);
+      pulse("#pa-tile", 6.8);
+      paceStack("pb", 8.22, 8.9, 17.83);
       pulse("#pb-tile", 13.1);
-      pulse("#pb-tile", 17.9);
-      paceStack("pc", 19.0, 19.7, 26.25);
+      pulse("#pb-tile", 16.6);
+      paceStack("pc", 17.84, 18.5, 26.25);
       pulse("#pc-tile", 22.5);
       pulse("#pc-tile", 24.8);
 
