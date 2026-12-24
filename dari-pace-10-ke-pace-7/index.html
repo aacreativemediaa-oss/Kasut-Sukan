@@ -23,7 +23,7 @@
       #footage { width: 1080px; height: 1920px; object-fit: cover; }
 
       /* ---------- HOOK ---------- */
-      .hook { position: absolute; left: 99px; width: 882px; top: 292px; text-align: center; } /* bahagian atas video, dalam zon selamat TikTok */
+      .hook { position: absolute; left: 99px; width: 882px; top: 200px; text-align: center; } /* bahagian atas video, dalam zon selamat TikTok */
       .hook-line {
         display: block;
         font-family: "Anton", sans-serif;
@@ -267,7 +267,7 @@
       /* VO: susunan pill mendatar & tick merah untuk perkara negatif */
       .hrow { display: flex; justify-content: center; gap: 18px; }
       .pill .tick.salah { color: #e3242b; }
-      .solo { top: 1356px; }
+      .solo { top: 1380px; }
     </style>
   </head>
   <body>
@@ -298,175 +298,189 @@
       </defs>
     </svg>
 
-    <div id="root" data-composition-id="main" data-start="0" data-duration="56.5" data-width="1080" data-height="1920">
-      <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="56.5" data-has-audio="true" data-track-index="0" playsinline></video>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.81" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="52.81" data-has-audio="true" data-track-index="0" playsinline></video>
 
-      <!-- 0–5.55 HOOK: rapat di atas frame video ujian bola (video bermula y=470) -->
-      <div id="g-hook" class="clip" data-start="0" data-duration="5.55" data-track-index="1">
+      <!-- 0–6.9 HOOK (atas kepala, muka bebas) -->
+      <div id="g-hook" class="clip" data-start="0" data-duration="6.9" data-track-index="1">
         <div class="hook">
-          <span class="hook-line" id="hook-1" style="font-size: 74px">Dari <span class="k-merah" id="hook-k">pace 10</span></span>
-          <span class="hook-line" id="hook-2" style="font-size: 74px">ke <span class="k-merah" id="hook-k2">pace 7</span></span>
+          <span class="hook-line" id="hook-1" style="font-size: 74px">Dari <span class="k-merah" id="hook-k">Pace 10</span></span>
+          <span class="hook-line" id="hook-2" style="font-size: 74px">ke <span class="k-merah" id="hook-k2">Pace 7</span></span>
         </div>
       </div>
 
-      <!-- 6.48–16.88 ujian bola: label kasut di bawah tapak (VO "kasut sukan biasa macam sebelah kiri ni", "kasut Xtep 2000KM 6") -->
-      <div id="g-lbl" class="clip" data-start="6.48" data-duration="10.4" data-track-index="3">
+      <!-- P1 0.3–3.3 bercakap (bawah, muka & kasut bebas): "kalau korang lari pace 10 ke atas, tahun baru ni kena upgrade pada kasut ni" -->
+      <div id="g-p1" class="clip g-panel" data-start="0.3" data-duration="3.0" data-track-index="2">
+        <div class="panel" id="p1" style="top: 1570px">
+          <span class="chip">Lari pace 10 ke atas?</span>
+          <div class="title">Tahun baru, <span class="g">upgrade</span> kasut</div>
+
+        </div>
+      </div>
+
+      <!-- P2 3.36–7.42 bercakap (bawah): "kasut daily trainer terbaru daripada Xtep, Xtep 2000KM 6 Pro" -->
+      <div id="g-p2" class="clip g-panel" data-start="3.36" data-duration="4.06" data-track-index="2">
+        <div class="panel" id="p2" style="top: 1570px">
+          <span class="chip">Daily trainer terbaru</span>
+          <div class="title"><span class="g">Xtep 2000KM 6 Pro</span></div>
+
+        </div>
+      </div>
+
+      <!-- P3 7.43–8.98 ujian bola (langit dalam video): "nampak tak perbezaan antara kasut biasa dengan kasut 6 Pro" -->
+      <div id="g-p3" class="clip g-panel" data-start="7.43" data-duration="1.55" data-track-index="2">
+        <div class="panel" id="p3" style="top: 560px">
+          <span class="chip">Kasut biasa vs Xtep 6 Pro</span>
+          <div class="title">Nampak <span class="g">perbezaan</span>?</div>
+
+        </div>
+      </div>
+
+      <div id="g-lbl" class="clip" data-start="7.43" data-duration="8.8" data-track-index="3">
         <div class="solo" style="left: 21px">
-          <div class="tile lama" id="s-a"><span class="num">Kasut biasa</span></div>
+          <div class="tile lama" id="g-lbl-a"><span class="num">Kasut biasa</span></div>
         </div>
         <div class="solo" style="left: 505px">
-          <div class="tile kuning" id="s-b"><span class="num">Xtep 2000KM 6</span></div>
+          <div class="tile kuning" id="g-lbl-b"><span class="num">Xtep 2000KM 6 Pro</span></div>
         </div>
       </div>
 
-      <!-- P2 8.82–10.15 ujian bola (dalam video, kawasan langit): "ini yang buat pedih tumit" -->
-      <div id="g-p2" class="clip g-panel" data-start="8.82" data-duration="1.33" data-track-index="2">
-        <div class="panel" id="p2" style="top: 640px">
-          <span class="chip">Kasut sukan biasa</span>
-          <div class="title">Buat <span class="g">pedih tumit</span></div>
-
-        </div>
-      </div>
-
-      <!-- P3 10.22–14.42 ujian bola (dalam video): "tengok perbezaan dia, kasut biasa lawan kasut Xtep 2000KM 6" -->
-      <div id="g-p3" class="clip g-panel" data-start="10.22" data-duration="4.2" data-track-index="2">
-        <div class="panel" id="p3" style="top: 640px">
-          <span class="chip">Kasut biasa vs Xtep 2000KM 6</span>
-          <div class="title">Tengok <span class="g">perbezaan</span></div>
+      <!-- P4 9.06–12.48 ujian bola (langit): "bola pemberat tu melantun lebih tinggi" -->
+      <div id="g-p4" class="clip g-panel" data-start="9.06" data-duration="3.42" data-track-index="2">
+        <div class="panel" id="p4" style="top: 560px">
+          <span class="chip">Drop ball test</span>
+          <div class="title">Bola melantun <span class="g">lebih tinggi</span></div>
 
         </div>
       </div>
 
-      <!-- 12.5–16.88 bola pegun 12.47–16.30: garisan lantunan (kasut biasa y≈1016, Xtep y≈942) -->
-      <div id="g-diff" class="clip" data-start="12.5" data-duration="4.38" data-track-index="4">
+      <!-- 12.4–15.31 hanya semasa bola pegun 12.26–15.31: garisan pada paras BAWAH bola (biasa y=1065, Xtep y=853) -->
+      <div id="g-diff" class="clip" data-start="12.4" data-duration="2.91" data-track-index="4">
         <div class="diff">
           <svg viewBox="0 0 1080 1920">
             <g id="d-biasa">
-              <line x1="70" y1="1016" x2="930" y2="1016" stroke="#0b0b0b" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 18" />
-              <line x1="70" y1="1016" x2="930" y2="1016" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="26 18" />
+              <line x1="70" y1="1065" x2="930" y2="1065" stroke="#0b0b0b" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 18" />
+              <line x1="70" y1="1065" x2="930" y2="1065" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="26 18" />
             </g>
             <g id="d-pro">
-              <line x1="70" y1="942" x2="930" y2="942" stroke="#0b0b0b" stroke-width="14" stroke-linecap="round" />
-              <line x1="70" y1="942" x2="930" y2="942" stroke="#ffe600" stroke-width="8" stroke-linecap="round" />
+              <line x1="70" y1="853" x2="930" y2="853" stroke="#0b0b0b" stroke-width="14" stroke-linecap="round" />
+              <line x1="70" y1="853" x2="930" y2="853" stroke="#ffe600" stroke-width="8" stroke-linecap="round" />
             </g>
             <g id="d-arr">
-              <path d="M540 1004V954M524 970L540 954L556 970M524 988L540 1004L556 988" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M540 1004V954M524 970L540 954L556 970M524 988L540 1004L556 988" fill="none" stroke="#ffe600" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M540 1053V867M522 885L540 867L558 885" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M540 1053V867M522 885L540 867L558 885" fill="none" stroke="#ffe600" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
-          <span class="dlbl" id="d-l1" style="left: 70px; top: 948px; background: #fff; color: #0b0b0b">Kasut biasa</span>
-          <span class="dlbl" id="d-l2" style="left: 70px; top: 874px; background: #ffe600; color: #0b0b0b">Xtep</span>
-          <span class="dlbl" id="d-l3" style="left: 574px; top: 942px; font-size: 22px; padding: 10px 16px; line-height: 1.15; text-align: center; background: #ffe600; color: #0b0b0b">Melantun<br>lebih tinggi</span>
+          <span class="dlbl" id="d-l1" style="left: 70px; top: 1081px; background: #fff; color: #0b0b0b">Kasut biasa</span>
+          <span class="dlbl" id="d-l2" style="left: 70px; top: 783px; background: #ffe600; color: #0b0b0b">Xtep</span>
+          <span class="dlbl" id="d-l3" style="left: 574px; top: 767px; font-size: 22px; padding: 10px 16px; line-height: 1.15; text-align: center; background: #ffe600; color: #0b0b0b">Melantun<br>lebih tinggi</span>
         </div>
       </div>
 
-      <!-- P5 16.98–22.85 kaki (rapat atas kasut): "foam tapak bukan hanya serap beban badan, tapi lantunkan semula tenaga ke depan" -->
-      <div id="g-p5" class="clip g-panel" data-start="16.98" data-duration="5.87" data-track-index="2">
-        <div class="panel" id="p5" style="top: 467px">
-          <span class="chip">Foam tapak kasut ni</span>
+      <!-- P5 12.56–18.68 ujian bola (langit) → kaki dekat (atas, 16.24): "foam tapak kasut serap beban daripada badan dan lantunkan semula energy ke atas" -->
+      <div id="g-p5" class="clip g-panel" data-start="12.56" data-duration="6.12" data-track-index="2">
+        <div class="panel" id="p5" style="top: 545px">
+          <span class="chip">Foam tapak kasut</span>
           <div class="body pace">
             <div class="tile lama" id="p5-x"><span class="num">Serap</span><span class="lbl kecil">Beban badan</span></div>
             <svg class="arrow" id="p5-arr" viewBox="0 0 120 70">
               <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#0b0b0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M8 35H96M74 12L100 35L74 58" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <div class="tile kuning" id="p5-y"><span class="num">Lantun</span><span class="lbl kecil">Tenaga ke depan</span></div>
+            <div class="tile kuning" id="p5-y"><span class="num">Lantun</span><span class="lbl kecil">Energy ke atas</span></div>
           </div>
 
         </div>
       </div>
 
-      <!-- P7 22.95–25.35 melutut (atas kepala): "bila jogging, korang akan rasa bouncy" -->
-      <div id="g-p7" class="clip g-panel" data-start="22.95" data-duration="2.4" data-track-index="2">
-        <div class="panel" id="p7" style="top: 795px">
+      <!-- P6 18.78–21.38 kaki (atas) → melutut (atas kepala, 19.01): "bila korang berjogging, rasa sangat responsif" -->
+      <div id="g-p6" class="clip g-panel" data-start="18.78" data-duration="2.6" data-track-index="2">
+        <div class="panel" id="p6" style="top: 230px">
           <span class="chip">Bila berjogging</span>
-          <div class="title">Rasa <span class="g">bouncy</span></div>
+          <div class="title">Rasa <span class="g">responsif</span></div>
 
         </div>
       </div>
 
-      <!-- P8 25.44–27.1 melutut (atas kepala): "senang maintain Pace 10 ke bawah" -->
-      <div id="g-p8" class="clip g-panel" data-start="25.44" data-duration="1.66" data-track-index="2">
-        <div class="panel" id="p8" style="top: 836px">
-          <div class="title">Senang maintain <span class="g">Pace 10</span></div>
-
-        </div>
-      </div>
-
-      <!-- P10 27.16–29.3 melutut (atas kepala) kemudian outsole (tengah, 28.01): "untuk beginners, jangan risau" -->
-      <div id="g-p10" class="clip g-panel" data-start="27.16" data-duration="2.14" data-track-index="2">
-        <div class="panel" id="p10" style="top: 694px">
-          <div class="tile kuning pace-tile" id="p10-tile"><span class="num">Beginners</span></div>
+      <!-- P7 21.48–25.2 melutut (atas kepala) → outsole (atas, 23.65): "untuk beginners jangan risau, kasut ni tak gunakan plate keras pun" -->
+      <div id="g-p7" class="clip g-panel" data-start="21.48" data-duration="3.72" data-track-index="2">
+        <div class="panel" id="p7" style="top: 641px">
+          <span class="chip">Untuk beginners</span>
+          <div class="title">Jangan <span class="g">risau</span></div>
           <div class="pills stack">
-            <div class="rv" id="p10-r"><span class="pill " id="p10-a"><svg class="tick"><use href="#ic-tick" /></svg>Jangan risau</span></div>
+            <div class="rv" id="p7-r"><span class="pill merah" id="p7-a"><svg class="tick"><use href="#ic-tick" /></svg>Tak guna plate keras</span></div>
           </div>
 
         </div>
       </div>
 
-      <!-- P11 29.4–33.75 outsole + lentur (tengah): "walaupun ada plate, tapi fleksibel sangat, tak keras macam carbon plate" -->
-      <div id="g-p11" class="clip g-panel" data-start="29.4" data-duration="4.35" data-track-index="2">
-        <div class="panel" id="p11" style="top: 1083px">
-          <span class="chip">Walaupun ada plate</span>
-          <div class="title">Tapi <span class="g">fleksibel</span> sangat</div>
+      <!-- P8 25.28–30.24 outsole + lentur (atas): "senang je tapak kaki nak adapt dan melentur, sangat fleksibel" -->
+      <div id="g-p8" class="clip g-panel" data-start="25.28" data-duration="4.96" data-track-index="2">
+        <div class="panel" id="p8" style="top: 205px">
+          <span class="chip">Senang adapt &amp; melentur</span>
+          <div class="title">Sangat <span class="g">fleksibel</span></div>
+
+        </div>
+      </div>
+
+      <!-- P9 30.34–32.66 mesh dekat (tengah): "material kain dia sangat breathable" -->
+      <div id="g-p9" class="clip g-panel" data-start="30.34" data-duration="2.32" data-track-index="2">
+        <div class="panel" id="p9" style="top: 1000px">
+          <span class="chip">Paling penting</span>
+          <div class="title">Material kain <span class="g">breathable</span></div>
+
+        </div>
+      </div>
+
+      <!-- P10 32.74–38.3 bercakap + spray (bawah, muka bebas): "cuba fokus bahagian toe box ni, nampak tak asap yang keluar" -->
+      <div id="g-p10" class="clip g-panel" data-start="32.74" data-duration="5.56" data-track-index="2">
+        <div class="panel" id="p10" style="top: 1555px">
+          <span class="chip">Spray test</span>
+          <div class="title">Fokus <span class="g">toe box</span></div>
           <div class="pills stack">
-            <div class="rv" id="p11-r"><span class="pill merah" id="p11-a"><svg class="tick"><use href="#ic-tick" /></svg>Tak keras macam carbon plate</span></div>
+            <div class="rv" id="p10-r"><span class="pill merah" id="p10-a"><svg class="tick"><use href="#ic-tick" /></svg>Nampak asap keluar!</span></div>
           </div>
 
         </div>
       </div>
 
-      <!-- P12 33.82–40.7 lentur + outsole (tengah), kemudian kaki (atas kasut, 38.7): "plate TPU bantu stability, kurang risiko ankle terpelecok" -->
-      <div id="g-p12" class="clip g-panel" data-start="33.82" data-duration="6.88" data-track-index="2">
-        <div class="panel" id="p12" style="top: 1083px">
-          <span class="chip">Plate TPU</span>
-          <div class="title">Bantu <span class="g">stability</span></div>
+      <!-- P11 38.38–41.42 bercakap (bawah) → treadmill (tengah badan, 38.68): "join event full marathon nanti, tapak kaki steady je" -->
+      <div id="g-p11" class="clip g-panel" data-start="38.38" data-duration="3.04" data-track-index="2">
+        <div class="panel" id="p11" style="top: 1570px">
+          <span class="chip">Event full marathon</span>
+          <div class="title">Tapak kaki <span class="g">steady</span></div>
+
+        </div>
+      </div>
+
+      <!-- P12 41.52–46.52 treadmill (tengah badan) → kasut dipegang (atas kasut): "tak sure size, komen panjang tapak kaki, nanti aku recommend size yang cun" -->
+      <div id="g-p12" class="clip g-panel" data-start="41.52" data-duration="5.0" data-track-index="2">
+        <div class="panel" id="p12" style="top: 700px">
+          <span class="chip">Tak sure size?</span>
+          <div class="title"><span class="g">Komen</span> panjang tapak kaki</div>
           <div class="pills stack">
-            <div class="rv" id="p12-r"><span class="pill merah" id="p12-a"><svg class="tick"><use href="#ic-tick" /></svg>Kurang risiko ankle terpelecok</span></div>
+            <div class="rv" id="p12-r"><span class="pill merah" id="p12-a"><svg class="tick"><use href="#ic-tick" /></svg>Nanti aku recommend size</span></div>
           </div>
 
         </div>
       </div>
 
-      <!-- P13 41.04–42.76 berlari (tengah badan): "kain dia sejuk dan breathable" -->
-      <div id="g-p13" class="clip g-panel" data-start="41.04" data-duration="1.72" data-track-index="2">
-        <div class="panel" id="p13" style="top: 1104px">
-          <div class="title">Kain <span class="g">sejuk</span></div>
-          <div class="pills stack">
-            <div class="rv" id="p13-r"><span class="pill merah" id="p13-a"><svg class="tick"><use href="#ic-tick" /></svg>Breathable</span></div>
-          </div>
+      <!-- P13 46.62–48.8 kasut dipegang (atas kasut): "harga tengah promo, memang murah gila" -->
+      <div id="g-p13" class="clip g-panel" data-start="46.62" data-duration="2.18" data-track-index="2">
+        <div class="panel" id="p13" style="top: 700px">
+          <span class="chip">Tengah promo</span>
+          <div class="title">Memang <span class="g">murah gila</span></div>
 
         </div>
       </div>
 
-      <!-- P14 42.84–44.8 berlari + spray (tengah): "lari 10km pun steady" -->
-      <div id="g-p14" class="clip g-panel" data-start="42.84" data-duration="1.96" data-track-index="2">
-        <div class="panel" id="p14" style="top: 1129px">
-          <span class="chip">Lari 10km</span>
-          <div class="title">Memang <span class="g">steady</span></div>
-
-        </div>
-      </div>
-
-      <!-- P15 45.08–50.1 spray (tengah), kemudian naik bila shot logo 47.0 (logo tak tertutup) -->
-      <div id="g-p15" class="clip g-panel" data-start="45.08" data-duration="5.02" data-track-index="2">
-        <div class="panel" id="p15" style="top: 1083px">
-          <span class="chip">Tak sure saiz?</span>
-          <div class="title">Komen <span class="g">panjang tapak kaki</span></div>
+      <!-- P14 48.88–52.81 kaki (atas kasut): "sebelum warna korang minat habis, better check out sekarang" -->
+      <div id="g-p14" class="clip g-panel" data-start="48.88" data-duration="3.93" data-track-index="2">
+        <div class="panel" id="p14" style="top: 700px">
+          <span class="chip">Warna yang korang minat</span>
+          <div class="title">Sebelum <span class="g">habis</span></div>
           <div class="pills stack">
-            <div class="rv" id="p15-r"><span class="pill merah" id="p15-a"><svg class="tick"><use href="#ic-tick" /></svg>Dapat recommend saiz yang cun</span></div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- P16 50.36–56.45 CTA: kasut dipegang, kemudian kaki (rapat atas kasut) -->
-      <div id="g-p16" class="clip g-panel" data-start="50.36" data-duration="6.09" data-track-index="2">
-        <div class="panel" id="p16" style="top: 685px">
-          <span class="chip">Warna hot selling</span>
-          <div class="title">Sebelum saiz <span class="g">habis</span></div>
-          <div class="pills stack">
-            <div class="rv" id="p16-r"><span class="pill merah" id="p16-a"><svg class="tick"><use href="#ic-tick" /></svg>Tekan beg kuning &amp; checkout!</span></div>
+            <div class="rv" id="p14-r"><span class="pill merah" id="p14-a"><svg class="tick"><use href="#ic-tick" /></svg>Tekan beg kuning &amp; checkout!</span></div>
           </div>
 
         </div>
@@ -499,98 +513,105 @@
       };
 
       // HOOK
-      const paceStack = (p, at, rowAt, end) => {
+      const stackIn = (p, at, xAt, arrAt, yAt, end) => {
         popIn("#" + p, at);
-        hide("#" + p + "-tile", at);
-        popIn("#" + p + "-tile", at + 0.05);
-        growRow("#" + p + "-r", rowAt - 0.06);
-        hide("#" + p + "-a", at);
-        slideIn("#" + p + "-a", rowAt);
+        hide([`#${p}-x`, `#${p}-arr`, `#${p}-y`], at);
+        popIn(`#${p}-x`, xAt);
+        tl.fromTo(`#${p}-arr`, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, arrAt);
+        popIn(`#${p}-y`, yAt);
         out("#" + p, end);
       };
 
-      // hook (VO "lari pace 10 ke atas, tahun 2027 ni ... upgrade")
+      // hook
       tl.fromTo("#hook-1", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.0);
       tl.fromTo("#hook-2", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.4);
-      pulse("#hook-k", 0.64);
-      pulse("#hook-k2", 2.18);
-      pulse("#hook-k2", 3.84);
-      out(["#hook-1", "#hook-2"], 5.55);
+      pulse("#hook-k", 0.52);
+      pulse("#hook-k2", 2.64);
+      out(["#hook-1", "#hook-2"], 6.9);
 
-      // ujian bola: label kasut
-      popIn("#s-a", 6.48);
-      pulse("#s-a", 8.38);
-      hide("#s-b", 6.48);
-      popIn("#s-b", 13.08);
-      pulse("#s-b", 15.5);
-      out(["#s-a", "#s-b"], 16.88);
+      // P1 upgrade kasut
+      popIn("#p1", 0.3);
+      pulse("#p1 .g", 2.64);
+      out("#p1", 3.3);
 
-      // P2 pedih tumit
-      popIn("#p2", 8.82);
-      pulse("#p2 .g", 9.52);
-      out("#p2", 10.15);
+      // P2 Xtep 2000KM 6 Pro
+      popIn("#p2", 3.36);
+      pulse("#p2 .g", 6.14);
+      out("#p2", 7.42);
 
-      // P3 tengok perbezaan
-      popIn("#p3", 10.22);
-      pulse("#p3 .g", 10.56);
-      out("#p3", 14.42);
+      // P3 perbezaan
+      popIn("#p3", 7.43);
+      pulse("#p3 .g", 7.78);
+      out("#p3", 8.98);
 
-      // garisan lantunan
-      tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "70px 1016px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 12.5);
-      popIn("#d-l1", 12.62);
-      tl.fromTo("#d-pro", { scaleX: 0, transformOrigin: "70px 942px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 13.34);
-      popIn("#d-l2", 13.5);
-      tl.fromTo("#d-arr", { scaleY: 0, transformOrigin: "540px 1004px" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, 15.1);
-      popIn("#d-l3", 15.5);
-      pulse("#d-l3", 15.9);
-      out(["#d-biasa", "#d-pro", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], 16.88);
+      // label kasut di bawah tapak
+      popIn("#g-lbl-a", 8.52);
+      popIn("#g-lbl-b", 9.82);
+      pulse("#g-lbl-b", 13.0);
+      out(["#g-lbl-a", "#g-lbl-b"], 16.23);
+
+      // P4 drop ball test
+      popIn("#p4", 9.06);
+      pulse("#p4 .g", 11.92);
+      out("#p4", 12.48);
+
+      // garisan lantunan pada paras bawah bola (bola pegun sahaja)
+      tl.fromTo("#d-biasa", { scaleX: 0, transformOrigin: "70px 1065px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 12.4);
+      popIn("#d-l1", 12.52);
+      tl.fromTo("#d-pro", { scaleX: 0, transformOrigin: "70px 853px" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 12.75);
+      popIn("#d-l2", 12.9);
+      tl.fromTo("#d-arr", { scaleY: 0, transformOrigin: "540px 1053px" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, 13.2);
+      popIn("#d-l3", 13.5);
+      pulse("#d-l3", 14.1);
+      out(["#d-biasa", "#d-pro", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], 15.313);
 
       // P5 serap -> lantun
-      popIn("#p5", 16.98);
-      hide(["#p5-x", "#p5-arr", "#p5-y"], 16.98);
-      popIn("#p5-x", 18.28);
-      tl.fromTo("#p5-arr", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 19.76);
-      popIn("#p5-y", 21.08);
-      pulse("#p5-y", 22.44);
-      out("#p5", 22.85);
+      stackIn("p5", 12.56, 12.61, 17.1, 17.24, 18.68);
+      pulse("#p5-x", 15.36);
+      tl.set("#p5", { y: -315 }, 16.238);
+      pulse("#p5-y", 17.98);
 
-      // P7 bouncy
-      popIn("#p7", 22.95);
-      pulse("#p7 .g", 24.66);
-      out("#p7", 25.35);
+      // P6 responsif
+      popIn("#p6", 18.78);
+      tl.set("#p6", { y: 503 }, 19.008);
+      pulse("#p6 .g", 20.92);
+      out("#p6", 21.38);
 
-      // P8 maintain pace 10
-      popIn("#p8", 25.44);
-      pulse("#p8 .g", 26.3);
-      out("#p8", 27.1);
+      // P7 beginners jangan risau, tak guna plate keras
+      growPanel("p7", 21.48, 24.66, 25.2, 23.14);
+      tl.set("#p7", { y: -436 }, 23.651);
 
-      // P10 beginners (ke tengah bila shot outsole 28.01)
-      paceStack("p10", 27.16, 28.4, 29.3);
-      tl.set("#p10", { y: 384 }, 28.01);
+      // P8 sangat fleksibel
+      popIn("#p8", 25.28);
+      pulse("#p8 .g", 28.84);
+      out("#p8", 30.24);
 
-      // P11 plate fleksibel
-      growPanel("p11", 29.4, 32.24, 33.75, 31.36);
+      // P9 kain breathable
+      popIn("#p9", 30.34);
+      pulse("#p9 .g", 32.24);
+      out("#p9", 32.66);
 
-      // P12 plate TPU, stability, ankle (naik atas kasut bila shot kaki 38.7)
-      growPanel("p12", 33.82, 37.5, 40.7, 35.32);
-      tl.set("#p12", { y: -868 }, 38.7);
+      // P10 spray test toe box
+      growPanel("p10", 32.74, 36.38, 38.3, 34.1);
+      pulse("#p10-a", 37.2);
 
-      // P13 kain sejuk, breathable
-      growPanel("p13", 41.04, 42.18, 42.76, 41.9);
+      // P11 full marathon, steady
+      popIn("#p11", 38.38);
+      tl.set("#p11", { y: -870 }, 38.679);
+      pulse("#p11 .g", 41.12);
+      out("#p11", 41.42);
 
-      // P14 lari 10km steady
-      popIn("#p14", 42.84);
-      pulse("#p14 .g", 44.16);
-      out("#p14", 44.8);
+      // P12 komen panjang tapak kaki
+      growPanel("p12", 41.52, 45.68, 46.52, 43.54);
 
-      // P15 saiz (naik bila shot logo 47.0)
-      growPanel("p15", 45.08, 48.96, 50.1, 47.22);
-      tl.set("#p15", { y: -868 }, 47.0);
+      // P13 promo murah gila
+      popIn("#p13", 46.62);
+      pulse("#p13 .g", 48.48);
+      out("#p13", 48.8);
 
-      // P16 CTA
-      growPanel("p16", 50.36, 53.58, 56.45, 52.74);
-      pulse("#p16-a", 54.6);
-      pulse("#p16-a", 55.8);
+      // P14 CTA
+      growPanel("p14", 48.88, 50.5, 52.81, 50.1);
+      pulse("#p14-a", 51.6);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
