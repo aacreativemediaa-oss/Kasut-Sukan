@@ -410,7 +410,7 @@
 
       <!-- P8 34.52–38.94 lentur (atas): "plate ni tak keras macam carbon plate, beginners pun boleh pakai" -->
       <div id="g-p8" class="clip g-panel" data-start="34.52" data-duration="4.42" data-track-index="2">
-        <div class="panel" id="p8" style="top: 205px">
+        <div class="panel" id="p8" style="top: 1129px">
           <span class="chip">Tak keras macam carbon plate</span>
           <div class="title"><span class="g">Beginners</span> pun boleh</div>
 
@@ -419,7 +419,7 @@
 
       <!-- P9 39.04–43.88 outsole + lentur (atas): "version Pro tak gunakan plate langsung, memang fleksibel dan natural" -->
       <div id="g-p9" class="clip g-panel" data-start="39.04" data-duration="4.84" data-track-index="2">
-        <div class="panel" id="p9" style="top: 205px">
+        <div class="panel" id="p9" style="top: 1083px">
           <span class="chip">Xtep 2000KM 6 Pro</span>
           <div class="title"><span class="g">Tanpa plate</span></div>
           <div class="pills stack">
@@ -431,7 +431,7 @@
 
       <!-- P10 43.98–47.96 lentur (atas) → kaki (atas kasut, 46.61): "kalau nak kasut lebih stabil, aku recommend 2000KM 6" -->
       <div id="g-p10" class="clip g-panel" data-start="43.98" data-duration="3.98" data-track-index="2">
-        <div class="panel" id="p10" style="top: 205px">
+        <div class="panel" id="p10" style="top: 1129px">
           <span class="chip">Nak lebih stabil?</span>
           <div class="title">Ambil <span class="g">Xtep 2000KM 6</span></div>
 
@@ -449,7 +449,7 @@
 
       <!-- P12 52.2–57.3 kaki (atas) → berlari (tengah badan, 55.76): "tak pasti saiz, komen panjang tapak kaki, nanti aku recommend saiz yang cun" -->
       <div id="g-p12" class="clip g-panel" data-start="52.2" data-duration="5.1" data-track-index="2">
-        <div class="panel" id="p12" style="top: 205px">
+        <div class="panel" id="p12" style="top: 1083px">
           <span class="chip">Tak pasti saiz?</span>
           <div class="title"><span class="g">Komen</span> panjang tapak kaki</div>
           <div class="pills stack">
@@ -565,6 +565,7 @@
 
       // P7 plate TPU fleksibel
       growPanel("p7", 28.2, 33.92, 34.42, 33.44);
+      tl.set("#p7", { y: 878 }, 28.731);
 
       // P8 beginners pun boleh
       popIn("#p8", 34.52);
@@ -577,18 +578,18 @@
       // P10 lebih stabil -> 2000KM 6
       popIn("#p10", 43.98);
       pulse("#p10 .g", 46.98);
-      tl.set("#p10", { y: 415 }, 46.606);
+      tl.set("#p10", { y: -509 }, 46.606);
       out("#p10", 47.96);
 
       // P11 melantun & agresif -> 6 Pro
       popIn("#p11", 48.06);
-      tl.set("#p11", { y: -415 }, 49.817);
+      tl.set("#p11", { y: 509 }, 49.817);
       pulse("#p11 .g", 51.64);
       out("#p11", 52.1);
 
       // P12 komen panjang tapak kaki
       growPanel("p12", 52.2, 56.36, 57.3, 54.48);
-      tl.set("#p12", { y: 599 }, 55.762);
+      tl.set("#p12", { y: -279 }, 55.762);
 
       // P13 harga murah, rugi tak grab
       popIn("#p13", 57.4);
