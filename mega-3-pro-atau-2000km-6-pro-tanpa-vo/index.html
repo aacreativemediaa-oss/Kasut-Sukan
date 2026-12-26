@@ -366,9 +366,12 @@
 
       <!-- PK 15.52–21.0 melutut (atas kepala, elak muka & kasut dilambung) -->
       <div id="g-pk" class="clip g-panel" data-start="15.52" data-duration="5.48" data-track-index="2">
-        <div class="panel" id="pk" style="top: 640px">
-          <span class="chip">Mega 3 Pro vs 2000KM 6 Pro</span>
-          <div class="title">Mana <span class="g">lebih padu</span>?</div>
+        <div class="panel" id="pk" style="top: 600px">
+          <span class="chip">Mega 3 Pro</span>
+          <div class="title">Rasa ringan &amp; <span class="g">melantun</span></div>
+          <div class="pills stack">
+            <div class="rv" id="pk-r"><span class="pill merah" id="pk-a"><svg class="tick"><use href="#ic-tick" /></svg>Senang dapat pace 7-8</span></div>
+          </div>
 
         </div>
       </div>
@@ -427,10 +430,10 @@
       <!-- PZ 38.67–42.0 berlari (tengah badan, muka bebas) -->
       <div id="g-pz" class="clip g-panel" data-start="38.67" data-duration="3.33" data-track-index="2">
         <div class="panel" id="pz" style="top: 804px">
-          <span class="chip">Dua-dua padu</span>
-          <div class="title">Komen <span class="g">pilihan korang</span>!</div>
+          <span class="chip">Warna korang minat</span>
+          <div class="title">Sebelum <span class="g">sold out</span></div>
           <div class="pills stack">
-            <div class="rv" id="pz-r"><span class="pill merah" id="pz-a"><svg class="tick"><use href="#ic-tick" /></svg>Tekan beg kuning &amp; checkout!</span></div>
+            <div class="rv" id="pz-r"><span class="pill merah" id="pz-a"><svg class="tick"><use href="#ic-tick" /></svg>Checkout sekarang di beg kuning!</span></div>
           </div>
 
         </div>
@@ -493,9 +496,7 @@
       pulse("#pw .g", 11.6);
       out("#pw", 15.52);
 
-      popIn("#pk", 15.52);
-      pulse("#pk .g", 17.2);
-      out("#pk", 21.0);
+      growPanel("pk", 15.52, 16.9, 21.0, 16.1);
 
       popIn("#pm", 21.0);
       pulse("#pm .g", 21.9);
