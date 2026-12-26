@@ -409,27 +409,9 @@
         </div>
       </div>
 
-      <!-- PA 33.05–36.07 kaki kasut biru (bawah kasut, atas mat) -->
-      <div id="g-pa" class="clip g-panel" data-start="33.05" data-duration="3.02" data-track-index="2">
-        <div class="panel" id="pa" style="top: 1640px">
-          <span class="chip">On feet</span>
-          <div class="title">Mega 3 <span class="g">Pro</span></div>
-
-        </div>
-      </div>
-
-      <!-- PB 36.07–38.67 kaki kasut hijau (bawah kasut, paras sama) -->
-      <div id="g-pb" class="clip g-panel" data-start="36.07" data-duration="2.6" data-track-index="2">
-        <div class="panel" id="pb" style="top: 1640px">
-          <span class="chip">Glow in the dark</span>
-          <div class="title">2000KM 6 <span class="g">Pro</span></div>
-
-        </div>
-      </div>
-
-      <!-- PZ 38.67–42.0 berlari (tengah badan, muka bebas) -->
-      <div id="g-pz" class="clip g-panel" data-start="38.67" data-duration="3.33" data-track-index="2">
-        <div class="panel" id="pz" style="top: 804px">
+      <!-- PZ 33.05–42.0 kaki biru → kaki hijau (bawah kasut, paras sama) → 38.67 berlari (tengah badan, muka bebas) -->
+      <div id="g-pz" class="clip g-panel" data-start="33.05" data-duration="8.95" data-track-index="2">
+        <div class="panel" id="pz" style="top: 1566px">
           <span class="chip">Warna korang minat</span>
           <div class="title">Sebelum <span class="g">sold out</span></div>
           <div class="pills stack">
@@ -506,16 +488,9 @@
 
       growPanel("pf", 27.83, 30.77, 33.05, 28.6);
 
-      popIn("#pa", 33.05);
-      pulse("#pa .g", 34.0);
-      out("#pa", 36.07);
-
-      popIn("#pb", 36.07);
-      pulse("#pb .g", 36.9);
-      out("#pb", 38.67);
-
-      growPanel("pz", 38.67, 39.8, 42.0, 39.2);
-      pulse("#pz-a", 41.0);
+      growPanel("pz", 33.05, 34.6, 42.0, 33.6);
+      tl.set("#pz", { y: -762 }, 38.67);
+      pulse("#pz-a", 40.2);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
