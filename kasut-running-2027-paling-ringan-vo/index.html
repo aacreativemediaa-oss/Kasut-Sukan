@@ -401,9 +401,6 @@
               <path d="M540 1113V960M520 982L540 960L560 982" fill="none" stroke="#ffe600" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
-          <span class="dlbl" id="d-l1" style="left: 300px; top: 964px; background: #ffe600; color: #0b0b0b">Mega 3 Pro</span>
-          <span class="dlbl" id="d-l2" style="left: 800px; top: 1055px; background: #0b0b0b; color: #fff; border: 3px solid #fff">Kasut biasa</span>
-          <span class="dlbl" id="d-l3" style="left: 300px; top: 1032px; font-size: 22px; padding: 10px 16px; line-height: 1.15; text-align: center; background: #ffe600; color: #0b0b0b">Melantun<br>lebih tinggi</span>
         </div>
       </div>
 
@@ -455,9 +452,9 @@
         </div>
       </div>
 
-      <!-- PZ 41.84–47.15 VO "sebelum size sold out, tekan beg kuning kat bawah ni, checkout sekarang" (kaki: tengah) -->
+      <!-- PZ 41.84–47.15 VO "sebelum size sold out, tekan beg kuning kat bawah ni, checkout sekarang" (kaki: paras stokin) -->
       <div id="g-pz" class="clip g-panel" data-start="41.84" data-duration="5.31" data-track-index="2">
-        <div class="panel" id="pz" style="top: 1083px">
+        <div class="panel" id="pz" style="top: 910px">
           <span class="chip">Sebelum size korang sold out</span>
           <div class="title">Checkout <span class="g">sekarang</span></div>
           <div class="pills stack">
@@ -527,13 +524,9 @@
       out("#p9", 20.7);
 
       tl.fromTo("#d-pro", { scaleX: 0, svgOrigin: "70 946" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 20.7);
-      popIn("#d-l1", 20.82);
       tl.fromTo("#d-biasa", { scaleX: 0, svgOrigin: "70 1121" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 20.97);
-      popIn("#d-l2", 21.12);
       tl.fromTo("#d-arr", { scaleY: 0, svgOrigin: "540 1113" }, { scaleY: 1, duration: 0.45, ease: "power2.out" }, 21.37);
-      popIn("#d-l3", 21.62);
-      pulse("#d-l3", 22.6);
-      out(["#d-pro", "#d-biasa", "#d-arr", "#d-l1", "#d-l2", "#d-l3"], 23.13);
+      out(["#d-pro", "#d-biasa", "#d-arr"], 23.13);
 
       popIn("#pj", 20.7);
       pulse("#pj .g", 23.48);
