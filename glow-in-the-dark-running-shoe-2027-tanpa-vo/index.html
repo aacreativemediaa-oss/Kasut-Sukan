@@ -401,39 +401,33 @@
         </div>
       </div>
 
-      <!-- PG 28.63–33.13 treadmill (tengah) -->
+      <!-- PG 28.63–33.13 treadmill kelajuan 1 (tengah) -->
       <div id="g-pg" class="clip g-panel" data-start="28.63" data-duration="4.5" data-track-index="2">
         <div class="panel" id="pg" style="top: 1083px">
-          <span class="chip">Glow in the dark</span>
-          <div class="title">Tali &amp; <span class="g">tapak</span></div>
+          <div class="title">Pace <span class="g">12</span></div>
 
         </div>
       </div>
 
-      <!-- PC 33.13–38.11 treadmill (tengah) -->
+      <!-- PC 33.13–38.11 treadmill kelajuan 2 (tengah) -->
       <div id="g-pc" class="clip g-panel" data-start="33.13" data-duration="4.98" data-track-index="2">
         <div class="panel" id="pc" style="top: 1083px">
-          <span class="chip">Tips sebelum pakai</span>
-          <div class="title">Cas bawah <span class="g">lampu</span></div>
-          <div class="pills stack">
-            <div class="rv" id="pc-r"><span class="pill merah" id="pc-a"><svg class="tick"><use href="#ic-tick" /></svg>10–15 minit dah glow</span></div>
-          </div>
+          <div class="title">Pace <span class="g">6:30</span></div>
 
         </div>
       </div>
 
-      <!-- PN 38.11–42.3 treadmill (tengah) -->
+      <!-- PN 38.11–42.3 treadmill kelajuan 3 (tengah) -->
       <div id="g-pn" class="clip g-panel" data-start="38.11" data-duration="4.19" data-track-index="2">
         <div class="panel" id="pn" style="top: 1083px">
-          <span class="chip">Sesuai untuk</span>
-          <div class="title">Night run &amp; <span class="g">marathon</span></div>
+          <div class="title">Pace <span class="g">4</span></div>
 
         </div>
       </div>
 
-      <!-- PZ 42.3–48.15 kasut putih → 45.18 kasut hijau dipegang (tengah) -->
+      <!-- PZ 42.3–48.15 kasut putih → 45.18 kasut hijau dipegang (paras stokin / bukaan kasut) -->
       <div id="g-pz" class="clip g-panel" data-start="42.3" data-duration="5.85" data-track-index="2">
-        <div class="panel" id="pz" style="top: 1083px">
+        <div class="panel" id="pz" style="top: 850px">
           <span class="chip">Warna korang minat</span>
           <div class="title">Sebelum <span class="g">sold out</span></div>
           <div class="pills stack">
@@ -513,7 +507,9 @@
       pulse("#pg .g", 29.6);
       out("#pg", 33.13);
 
-      growPanel("pc", 33.13, 35.0, 38.11, 33.9);
+      popIn("#pc", 33.13);
+      pulse("#pc .g", 33.9);
+      out("#pc", 38.11);
 
       popIn("#pn", 38.11);
       pulse("#pn .g", 39.0);
