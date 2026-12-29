@@ -304,13 +304,13 @@
       <!-- 0–3.38 HOOK (tanpa VO): kaki di treadmill, hook di bahagian atas -->
       <div id="g-hook" class="clip" data-start="0" data-duration="3.38" data-track-index="1">
         <div class="hook">
-          <span class="hook-line" id="hook-1" style="font-size: 74px"><span class="k-merah" id="hook-k">Best</span> Running Shoe</span>
-          <span class="hook-line" id="hook-2" style="font-size: 74px"><span class="k-merah" id="hook-k2">2027!</span></span>
+          <span class="hook-line" id="hook-1" style="font-size: 74px"><span class="k-merah" id="hook-k">2027</span></span>
+          <span class="hook-line" id="hook-2" style="font-size: 74px"><span class="k-merah" id="hook-k2">Best</span> Running Shoe!</span>
         </div>
       </div>
 
-      <!-- PA 1.2–6.99 treadmill kelajuan 1: kaki → 3.38 badan penuh (tengah) -->
-      <div id="g-pa" class="clip g-panel" data-start="1.2" data-duration="5.79" data-track-index="2">
+      <!-- PA 0–6.99 treadmill kelajuan 1: kaki → 3.38 badan penuh (tengah) -->
+      <div id="g-pa" class="clip g-panel" data-start="0.0" data-duration="6.99" data-track-index="2">
         <div class="panel" id="pa" style="top: 1083px">
           <div class="title">Pace <span class="g">12:00</span></div>
           <div class="pills stack">
@@ -476,7 +476,7 @@
       pulse("#hook-k2", 1.7);
       out(["#hook-1", "#hook-2"], 3.38);
 
-      growPanel("pa", 1.2, 1.9, 6.99, 1.6);
+      growPanel("pa", 0.0, 0.7, 6.99, 0.4);
       growPanel("pc", 6.99, 7.7, 14.18, 7.4);
       growPanel("pn", 14.18, 14.9, 22.69, 14.6);
 
