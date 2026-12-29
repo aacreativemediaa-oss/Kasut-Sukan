@@ -309,47 +309,35 @@
         </div>
       </div>
 
-      <!-- P1 3.38–6.99 treadmill badan penuh (tengah) -->
-      <div id="g-p1" class="clip g-panel" data-start="3.38" data-duration="3.61" data-track-index="2">
-        <div class="panel" id="p1" style="top: 1083px">
-          <span class="chip">Mega 3 Pro</span>
-          <div class="title">Ringan &amp; <span class="g">bouncy</span></div>
+      <!-- PA 1.2–6.99 treadmill kelajuan 1: kaki → 3.38 badan penuh (tengah) -->
+      <div id="g-pa" class="clip g-panel" data-start="1.2" data-duration="5.79" data-track-index="2">
+        <div class="panel" id="pa" style="top: 1083px">
+          <div class="title">Pace <span class="g">12:00</span></div>
+          <div class="pills stack">
+            <div class="rv" id="pa-r"><span class="pill merah" id="pa-a"><svg class="tick"><use href="#ic-tick" /></svg>Beginners</span></div>
+          </div>
 
         </div>
       </div>
 
-      <!-- P2 6.99–10.64 kaki di treadmill (tengah) -->
-      <div id="g-p2" class="clip g-panel" data-start="6.99" data-duration="3.65" data-track-index="2">
-        <div class="panel" id="p2" style="top: 1083px">
-          <span class="chip">Dari pace 10</span>
-          <div class="title">Ke <span class="g">pace 7</span></div>
+      <!-- PC 6.99–14.18 treadmill kelajuan 2: kaki → 10.64 badan penuh (tengah) -->
+      <div id="g-pc" class="clip g-panel" data-start="6.99" data-duration="7.19" data-track-index="2">
+        <div class="panel" id="pc" style="top: 1083px">
+          <div class="title">Pace <span class="g">6:30</span></div>
+          <div class="pills stack">
+            <div class="rv" id="pc-r"><span class="pill merah" id="pc-a"><svg class="tick"><use href="#ic-tick" /></svg>Daily training &amp; fun run</span></div>
+          </div>
 
         </div>
       </div>
 
-      <!-- P3 10.64–14.18 treadmill badan penuh (tengah) -->
-      <div id="g-p3" class="clip g-panel" data-start="10.64" data-duration="3.54" data-track-index="2">
-        <div class="panel" id="p3" style="top: 1083px">
-          <span class="chip">Long distance pun</span>
-          <div class="title">Betis <span class="g">steady</span></div>
-
-        </div>
-      </div>
-
-      <!-- P4 14.18–18.26 kaki di treadmill (tengah) -->
-      <div id="g-p4" class="clip g-panel" data-start="14.18" data-duration="4.08" data-track-index="2">
-        <div class="panel" id="p4" style="top: 1083px">
-          <span class="chip">Tapak foam</span>
-          <div class="title">Lantun <span class="g">semula tenaga</span></div>
-
-        </div>
-      </div>
-
-      <!-- P5 18.26–22.69 treadmill badan penuh (tengah) -->
-      <div id="g-p5" class="clip g-panel" data-start="18.26" data-duration="4.43" data-track-index="2">
-        <div class="panel" id="p5" style="top: 1083px">
-          <span class="chip">Sesuai untuk</span>
-          <div class="title"><span class="g">Harian &amp; event</span></div>
+      <!-- PN 14.18–22.69 treadmill kelajuan 3: kaki → 18.26 badan penuh (tengah) -->
+      <div id="g-pn" class="clip g-panel" data-start="14.18" data-duration="8.51" data-track-index="2">
+        <div class="panel" id="pn" style="top: 1083px">
+          <div class="title">Pace <span class="g">4:00</span></div>
+          <div class="pills stack">
+            <div class="rv" id="pn-r"><span class="pill merah" id="pn-a"><svg class="tick"><use href="#ic-tick" /></svg>Event running</span></div>
+          </div>
 
         </div>
       </div>
@@ -488,25 +476,9 @@
       pulse("#hook-k2", 1.7);
       out(["#hook-1", "#hook-2"], 3.38);
 
-      popIn("#p1", 3.38);
-      pulse("#p1 .g", 4.4);
-      out("#p1", 6.99);
-
-      popIn("#p2", 6.99);
-      pulse("#p2 .g", 8.0);
-      out("#p2", 10.64);
-
-      popIn("#p3", 10.64);
-      pulse("#p3 .g", 11.7);
-      out("#p3", 14.18);
-
-      popIn("#p4", 14.18);
-      pulse("#p4 .g", 15.2);
-      out("#p4", 18.26);
-
-      popIn("#p5", 18.26);
-      pulse("#p5 .g", 19.3);
-      out("#p5", 22.69);
+      growPanel("pa", 1.2, 1.9, 6.99, 1.6);
+      growPanel("pc", 6.99, 7.7, 14.18, 7.4);
+      growPanel("pn", 14.18, 14.9, 22.69, 14.6);
 
       popIn("#g-lbl-a", 22.69);
       popIn("#g-lbl-b", 22.99);
