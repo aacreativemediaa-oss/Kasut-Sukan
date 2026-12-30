@@ -325,19 +325,18 @@
       <!-- P1 3.43–6.55 pegun wap -->
       <div id="g-p1" class="clip g-panel" data-start="3.43" data-duration="3.12" data-track-index="2">
         <div class="panel" id="p1" style="top: 205px">
-          <span class="chip">Steapex Flux vs Kasut biasa</span>
-          <div class="title">Wap tembus <span class="g">sampai depan</span></div>
+          <span class="chip">Breathability test</span>
+          <div class="title">Kain Steapex Flux <span class="g">lebih sejuk</span></div>
 
         </div>
       </div>
 
-      <!-- PB 6.55–10.5 upper -->
+      <!-- PB 6.55–10.5 all rounder -->
       <div id="g-pb" class="clip g-panel" data-start="6.55" data-duration="3.95" data-track-index="2">
         <div class="panel" id="pb" style="top: 1083px">
-          <span class="chip">Material kain</span>
-          <div class="title"><span class="g">Breathable</span></div>
+          <div class="title">Kasut sukan <span class="g">all rounder</span></div>
           <div class="pills stack">
-            <div class="rv" id="pb-r"><span class="pill merah" id="pb-a"><svg class="tick"><use href="#ic-tick" /></svg>Wap air mudah keluar</span></div>
+            <div class="rv hrow" id="pb-r"><span class="pill merah" id="pb-a"><svg class="tick"><use href="#ic-tick" /></svg>Briskwalk</span><span class="pill merah" id="pb-b"><svg class="tick"><use href="#ic-tick" /></svg>Jogging</span><span class="pill merah" id="pb-c"><svg class="tick"><use href="#ic-tick" /></svg>Kasual</span></div>
           </div>
 
         </div>
@@ -459,7 +458,10 @@
       tl.fromTo("#m2", { scale: 1.25, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 4.0);
       out(["#m1", "#m2"], 6.55);
 
-      growPanel("pb", 6.55, 7.8, 10.5, 7.1);
+      growPanel("pb", 6.55, 7.4, 10.5, 7.0);
+      hide(["#pb-b", "#pb-c"], 6.55);
+      slideIn("#pb-b", 8.1);
+      slideIn("#pb-c", 8.8);
       popIn("#po", 10.5);
       pulse("#po .g", 11.0);
       out("#po", 12.03);
