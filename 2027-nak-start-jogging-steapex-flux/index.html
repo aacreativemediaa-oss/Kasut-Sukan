@@ -366,7 +366,7 @@
 
       <!-- P5 17.55–22.48 VO "pagi sampai petang, tumit tak cepat pedih, memang selesa" (bawah midsole) -->
       <div id="g-p5" class="clip g-panel" data-start="17.55" data-duration="5.09" data-track-index="2">
-        <div class="panel" id="p5" style="top: 1480px">
+        <div class="panel" id="p5" style="top: 355px">
           <span class="chip">Dari pagi sampai petang</span>
           <div class="title">Tumit <span class="g">tak cepat pedih</span></div>
           <div class="pills stack">
@@ -378,7 +378,7 @@
 
       <!-- P6 22.64–25.0 VO "bahagian tengah ni ada plate" (atas tapak) -->
       <div id="g-p6" class="clip g-panel" data-start="22.64" data-duration="2.36" data-track-index="2">
-        <div class="panel" id="p6" style="top: 185px">
+        <div class="panel" id="p6" style="top: 355px">
           <span class="chip">Bahagian tengah</span>
           <div class="title">Ada <span class="g">plate</span></div>
 
@@ -387,7 +387,7 @@
 
       <!-- P7 25.0–27.92 VO "tak perlu risau, plate fleksibel" (atas tapak) -->
       <div id="g-p7" class="clip g-panel" data-start="25.0" data-duration="2.92" data-track-index="2">
-        <div class="panel" id="p7" style="top: 185px">
+        <div class="panel" id="p7" style="top: 355px">
           <span class="chip">Tak perlu risau</span>
           <div class="title">Plate <span class="g">fleksibel</span></div>
 
@@ -396,7 +396,7 @@
 
       <!-- P8 27.92–30.67 VO "mudah tapak kaki nak adapt dan melentur" (atas kasut) -->
       <div id="g-p8" class="clip g-panel" data-start="27.92" data-duration="2.75" data-track-index="2">
-        <div class="panel" id="p8" style="top: 185px">
+        <div class="panel" id="p8" style="top: 355px">
           <span class="chip">Tapak kaki mudah</span>
           <div class="title">Adapt &amp; <span class="g">melentur</span></div>
 
@@ -405,7 +405,7 @@
 
       <!-- P9 30.67–33.24 VO "beginners pun boleh pakai, link kat bawah" (atas kasut → bawah muka) -->
       <div id="g-p9" class="clip g-panel" data-start="30.67" data-duration="2.57" data-track-index="2">
-        <div class="panel" id="p9" style="top: 580px">
+        <div class="panel" id="p9" style="top: 341px">
           <div class="title"><span class="g">Beginners</span> pun boleh pakai</div>
           <div class="pills stack">
             <div class="rv" id="p9-r"><span class="pill merah" id="p9-a"><svg class="tick"><use href="#ic-tick" /></svg>Link kat bawah ni</span></div>
@@ -416,7 +416,7 @@
 
       <!-- PS 33.24–36.2 VO "follow kasut yang korang pakai sekarang" -->
       <div id="g-ps" class="clip g-panel" data-start="33.24" data-duration="2.96" data-track-index="2">
-        <div class="panel" id="ps" style="top: 580px">
+        <div class="panel" id="ps" style="top: 355px">
           <span class="chip">Untuk size</span>
           <div class="title">Follow <span class="g">size kasut sekarang</span></div>
 
@@ -425,7 +425,7 @@
 
       <!-- PZ 36.2–40.13 VO "sebelum warna habis, checkout sekarang" (atas kasut) -->
       <div id="g-pz" class="clip g-panel" data-start="36.2" data-duration="3.93" data-track-index="2">
-        <div class="panel" id="pz" style="top: 580px">
+        <div class="panel" id="pz" style="top: 355px">
           <span class="chip">Warna korang minat</span>
           <div class="title">Sebelum <span class="g">habis</span></div>
           <div class="pills stack">
@@ -495,6 +495,10 @@
       pulse("#p8 .g", 29.56);
       out("#p8", 30.67);
       growPanel("p9", 30.67, 32.1, 33.24, 31.1);
+      // shot badan penuh 32.64–35.17: di bawah dagu supaya muka tak tertutup; selain itu paras 300px
+      tl.set("#p9", { y: 239 }, 32.64);
+      tl.set("#ps", { y: 225 }, 33.24);
+      tl.set("#ps", { y: 0 }, 35.17);
       popIn("#ps", 33.24);
       pulse("#ps .g", 35.14);
       out("#ps", 36.2);
