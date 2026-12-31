@@ -329,7 +329,7 @@
 
       <!-- n3 11.58–13.49 label kotak (atas label) -->
       <div id="g-n3" class="clip g-panel" data-start="11.58" data-duration="1.91" data-track-index="2">
-        <div class="panel" id="n3" style="top: 355px">
+        <div class="panel" id="n3" style="top: 855px">
           <span class="chip">Label kotak</span>
           <div class="title">Semak <span class="g">size &amp; warna</span></div>
 
@@ -345,8 +345,8 @@
         </div>
       </div>
 
-      <!-- n5 18.25–25.12 kasut dalam kotak -->
-      <div id="g-n5" class="clip g-panel" data-start="18.25" data-duration="6.87" data-track-index="2">
+      <!-- n5 18.25–35.12 kasut dalam kotak → keluarkan → pusing (3 shot) -->
+      <div id="g-n5" class="clip g-panel" data-start="18.25" data-duration="16.87" data-track-index="2">
         <div class="panel" id="n5" style="top: 855px">
           <span class="chip">First look</span>
           <div class="title">Warna <span class="g">putih hijau</span></div>
@@ -354,32 +354,11 @@
         </div>
       </div>
 
-      <!-- n6 25.12–28.08 keluarkan kasut -->
-      <div id="g-n6" class="clip g-panel" data-start="25.12" data-duration="2.96" data-track-index="2">
-        <div class="panel" id="n6" style="top: 855px">
-          <span class="chip">Berat kasut</span>
-          <div class="title">Hanya <span class="g">190g</span></div>
-
-        </div>
-      </div>
-
-      <!-- n7 28.08–35.12 pusing satu kasut -->
-      <div id="g-n7" class="clip g-panel" data-start="28.08" data-duration="7.04" data-track-index="2">
-        <div class="panel" id="n7" style="top: 855px">
-          <span class="chip">Bentuk rocker</span>
-          <div class="title">Tolak <span class="g">ke depan</span></div>
-          <div class="pills stack">
-            <div class="rv" id="n7-r"><span class="pill merah" id="n7-a"><svg class="tick"><use href="#ic-tick" /></svg>Langkah lebih lancar</span></div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- n8 35.12–38.06 label size (atas label) -->
+      <!-- n8 35.12–38.06 label size -->
       <div id="g-n8" class="clip g-panel" data-start="35.12" data-duration="2.94" data-track-index="2">
-        <div class="panel" id="n8" style="top: 355px">
-          <span class="chip">Label dalam kasut</span>
-          <div class="title">US 8 = UK 7 = <span class="g">EUR 41</span></div>
+        <div class="panel" id="n8" style="top: 855px">
+          <span class="chip">Sizing</span>
+          <div class="title"><span class="g">True to size</span></div>
 
         </div>
       </div>
@@ -387,10 +366,10 @@
       <!-- n9 38.06–43.34 picit kolar tumit -->
       <div id="g-n9" class="clip g-panel" data-start="38.06" data-duration="5.28" data-track-index="2">
         <div class="panel" id="n9" style="top: 855px">
-          <span class="chip">Bahagian tumit</span>
-          <div class="title">Padding <span class="g">tebal</span></div>
+          <span class="chip">Heel counter</span>
+          <div class="title">Ada <span class="g">padding</span></div>
           <div class="pills stack">
-            <div class="rv" id="n9-r"><span class="pill merah" id="n9-a"><svg class="tick"><use href="#ic-tick" /></svg>Selesa &amp; tak pedih</span></div>
+            <div class="rv" id="n9-r"><span class="pill merah" id="n9-a"><svg class="tick"><use href="#ic-tick" /></svg>Kurang risiko melecet pada ankle</span></div>
           </div>
 
         </div>
@@ -410,7 +389,7 @@
 
       <!-- nb 50.92–53.81 tag (atas tag) -->
       <div id="g-nb" class="clip g-panel" data-start="50.92" data-duration="2.89" data-track-index="2">
-        <div class="panel" id="nb" style="top: 355px">
+        <div class="panel" id="nb" style="top: 855px">
           <span class="chip">Teknologi midsole</span>
           <div class="title">CQT <span class="g">Extreme</span></div>
 
@@ -554,15 +533,11 @@
       out("#n4", 18.25);
       popIn("#n5", 18.25);
       pulse("#n5 .g", 19.2);
-      out("#n5", 25.12);
-      popIn("#n6", 25.12);
-      pulse("#n6 .g", 25.9);
-      out("#n6", 28.08);
-      growPanel("n7", 28.08, 30.6, 35.12, 29.0);
+      out("#n5", 35.12);
       popIn("#n8", 35.12);
-      pulse("#n8 .g", 36.4);
+      pulse("#n8 .g", 36.2);
       out("#n8", 38.06);
-      growPanel("n9", 38.06, 40.2, 43.34, 39.0);
+      growPanel("n9", 38.06, 39.8, 43.34, 39.0);
       growPanel("na", 43.34, 47.8, 50.92, 45.4);
       popIn("#nb", 50.92);
       pulse("#nb .g", 51.7);
