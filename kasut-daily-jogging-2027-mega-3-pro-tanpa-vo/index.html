@@ -459,16 +459,13 @@
         </div>
       </div>
 
-      <!-- ni 87.93–91.21 satu tangan -->
+      <!-- ni 87.93–91.21 satu tangan: 3 pill sebaris -->
       <div id="g-ni" class="clip g-panel" data-start="87.93" data-duration="3.28" data-track-index="2">
         <div class="panel" id="ni" style="top: 855px">
           <span class="chip">Sesuai untuk</span>
           <div class="title"><span class="g">Daily jogging</span></div>
           <div class="pills stack">
-            <div class="rv" id="ni-r"><span class="pill merah" id="ni-a"><svg class="tick"><use href="#ic-tick" /></svg>Beginners</span></div>
-          </div>
-          <div class="pills stack">
-            <div class="rv" id="ni-r2"><span class="pill merah" id="ni-b"><svg class="tick"><use href="#ic-tick" /></svg>Daily training &amp; fun run</span></div>
+            <div class="rv hrow" id="ni-r"><span class="pill merah" id="ni-a"><svg class="tick"><use href="#ic-tick" /></svg>Beginners</span><span class="pill merah" id="ni-b"><svg class="tick"><use href="#ic-tick" /></svg>Daily training</span><span class="pill merah" id="ni-c"><svg class="tick"><use href="#ic-tick" /></svg>Fun run</span></div>
           </div>
 
         </div>
@@ -554,10 +551,10 @@
       out("#nf", 73.25);
       growPanel("ng", 73.25, 78.68, 81.87, 74.2);
       growPanel("nh", 81.87, 84.6, 87.93, 82.8);
-      growPanel("ni", 87.93, 88.8, 91.21, 88.5);
-      growRow("#ni-r2", 89.7);
-      hide("#ni-b", 87.93);
-      slideIn("#ni-b", 89.76);
+      growPanel("ni", 87.93, 88.7, 91.21, 88.4);
+      hide(["#ni-b", "#ni-c"], 87.93);
+      slideIn("#ni-b", 89.3);
+      slideIn("#ni-c", 89.9);
       growPanel("pz", 91.21, 93.0, 96.95, 92.0);
       pulse("#pz-a", 95.0);
 
