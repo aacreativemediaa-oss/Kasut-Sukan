@@ -333,6 +333,8 @@
             </g>
           </svg>
           <div class="title" id="d-txt" style="position: absolute; left: 0; width: 1080px; top: 861px; text-align: center; white-space: nowrap; font-size: 32px">Energy return <span class="g">lebih tinggi</span></div>
+          <div class="title" id="d-s1" style="position: absolute; top: 944px; white-space: nowrap; font-size: 25px; line-height: 1.3; left: 60px; width: 443px; text-align: right">Pace lebih <span class="g">laju</span></div>
+          <div class="title" id="d-s2" style="position: absolute; top: 944px; white-space: nowrap; font-size: 25px; line-height: 1.3; left: 577px; width: 443px; text-align: left">Rasa lebih <span class="g">bouncy</span></div>
         </div>
       </div>
 
@@ -344,6 +346,7 @@
 
       <!-- 3.55–6.53 pegun: bulatan pada bahagian depan kasut -->
       <div id="g-ring" class="clip" data-start="3.55" data-duration="2.98" data-track-index="4">
+        <div id="m1-txt" style="position: absolute; left: 594px; width: 400px; top: 267px; text-align: center; white-space: nowrap"><div class="title" style="font-size: 25px; line-height: 1.3">Kaki kekal <span class="g">sejuk</span></div><div class="title" style="font-size: 25px; line-height: 1.3; margin-top: 2px">walau pakai lama</div></div>
           <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position: absolute; left: 0; top: 0">
             <g id="m1"><ellipse cx="805" cy="505" rx="99" ry="137" fill="none" stroke="#0b0b0b" stroke-width="15" /><ellipse cx="805" cy="505" rx="99" ry="137" fill="none" stroke="#ffe600" stroke-width="9" /></g>
             <g id="m2"><ellipse cx="815" cy="1160" rx="99" ry="137" fill="none" stroke="#0b0b0b" stroke-width="13" stroke-dasharray="28 20" stroke-linecap="round" /><ellipse cx="815" cy="1160" rx="99" ry="137" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="28 20" stroke-linecap="round" /></g>
@@ -512,8 +515,10 @@
       tl.fromTo("#d-pro", { scaleX: 0, svgOrigin: "70 923" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 12.64);
       tl.fromTo("#d-biasa", { scaleX: 0, svgOrigin: "70 1087" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 12.89);
       tl.fromTo("#d-arr", { scaleY: 0, svgOrigin: "540 1079" }, { scaleY: 1, duration: 0.45, ease: "power2.out" }, 13.2);
-      out(["#d-pro", "#d-biasa", "#d-arr", "#d-txt"], 15.35);
+      out(["#d-pro", "#d-biasa", "#d-arr", "#d-txt", "#d-s1", "#d-s2"], 15.35);
       popIn("#d-txt", 12.95);
+      popIn("#d-s1", 13.25);
+      popIn("#d-s2", 13.5);
       pulse("#d-txt .g", 14.4);
 
       popIn("#lc", 0.3);
@@ -521,7 +526,9 @@
       out(["#lc", "#ld"], 6.53);
       tl.fromTo("#m1", { scale: 1.25, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.6);
       tl.fromTo("#m2", { scale: 1.25, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 4.0);
-      out(["#m1", "#m2"], 6.53);
+      popIn("#m1-txt", 3.9);
+      pulse("#m1-txt .g", 5.0);
+      out(["#m1", "#m2", "#m1-txt"], 6.53);
 
       popIn("#n1", 3.0);
       pulse("#n1 .g", 3.9);
