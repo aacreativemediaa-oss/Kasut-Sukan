@@ -332,6 +332,7 @@
               <path d="M540 1102V936M520 958L540 936L560 958" fill="none" stroke="#ffe600" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
+          <div class="title" id="d-txt" style="position: absolute; left: 0; width: 1080px; top: 860px; text-align: center; white-space: nowrap; font-size: 32px">Energy return <span class="g">lebih tinggi</span></div>
         </div>
       </div>
 
@@ -598,7 +599,9 @@
       tl.fromTo("#d-pro", { scaleX: 0, svgOrigin: "70 922" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 43.17);
       tl.fromTo("#d-biasa", { scaleX: 0, svgOrigin: "70 1110" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 43.42);
       tl.fromTo("#d-arr", { scaleY: 0, svgOrigin: "540 1102" }, { scaleY: 1, duration: 0.45, ease: "power2.out" }, 43.77);
-      out(["#d-pro", "#d-biasa", "#d-arr"], 46.08);
+      out(["#d-pro", "#d-biasa", "#d-arr", "#d-txt"], 46.08);
+      popIn("#d-txt", 43.5);
+      pulse("#d-txt .g", 44.5);
 
       popIn("#lc", 62.03);
       popIn("#ld", 62.23);
